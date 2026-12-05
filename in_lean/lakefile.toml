@@ -1,0 +1,5 @@
+name = "in_lean"
+
+[[require]]
+name = "batteries"
+scope = "leanprover-community"

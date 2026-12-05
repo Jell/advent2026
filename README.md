@@ -1,0 +1,31 @@
+# Advent of Code 2026
+
+|          |lean      |
+|:---:     |:---:     |
+|Day 01    |⭐         |
+
+
+## Dependencies
+
+You will need git and ansifilter to generate the diffs.
+
+## Languages
+
+To update report:
+
+```
+make
+```
+
+To run a specific language:
+
+```
+cd in_LANG
+make
+```
+
+### Lean
+
+Dependencies:
+
+ * elan: https://github.com/leanprover/elan
