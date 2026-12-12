@@ -2,7 +2,7 @@
 
 |          |lean      |
 |:---:     |:---:     |
-|Day 01    |⭐         |
+|Day 01    |⭐⭐        |
 
 
 ## Dependencies
