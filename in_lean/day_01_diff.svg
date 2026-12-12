@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="ISO-8859-1"?>
+<?xml version="1.0" encoding="unicode"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.2//EN" "http://www.w3.org/Graphics/SVG/1.2/DTD/svg12.dtd">
-<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="full" xml:space="preserve" width="600" height="380">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="full" xml:space="preserve" width="600" height="340">
 <desc>Source file</desc>
 <defs><style type="text/css">
 <![CDATA[
@@ -12,13 +12,13 @@ g { font-size: 10pt; font-family: Courier New; white-space: pre; }
 <text x="10" y="20"></text>
 <text x="10" y="20"><tspan style="font-weight:bold;fill:#7f7f7f;">diff&#160;--git&#160;a/day_01_part_1.lean&#160;b/day_01_part_2.lean</tspan>
 </text>
-<text x="10" y="40"><tspan style="font-weight:bold;fill:#7f7f7f;">index&#160;462a5ae..d04a7f8&#160;100644</tspan>
+<text x="10" y="40"><tspan style="font-weight:bold;fill:#7f7f7f;">index&#160;462a5ae..1c05cc8&#160;100644</tspan>
 </text>
 <text x="10" y="60"><tspan style="font-weight:bold;fill:#7f7f7f;">---&#160;a/day_01_part_1.lean</tspan>
 </text>
 <text x="10" y="80"><tspan style="font-weight:bold;fill:#7f7f7f;">+++&#160;b/day_01_part_2.lean</tspan>
 </text>
-<text x="10" y="100"><tspan style="fill:#00cdcd;">@@&#160;-7,11&#160;+7,13&#160;@@</tspan>&#160;def&#160;solve&#160;(ids&#160;:&#160;Array&#160;Nat)&#160;:&#160;Nat&#160;:=
+<text x="10" y="100"><tspan style="fill:#00cdcd;">@@&#160;-7,11&#160;+7,11&#160;@@</tspan>&#160;def&#160;solve&#160;(ids&#160;:&#160;Array&#160;Nat)&#160;:&#160;Nat&#160;:=
 </text>
 <text x="10" y="120">&#160;&#160;ids
 </text>
@@ -41,10 +41,6 @@ g { font-size: 10pt; font-family: Courier New; white-space: pre; }
 <text x="10" y="300">&#160;&#160;let&#160;ids&#160;:=&#160;input.lines.map&#160;(·.toNat!)&#160;|&gt;.toArray
 </text>
 <text x="10" y="320">&#160;&#160;println!&#160;s!&quot;Day&#160;01&#160;-&#160;Part&#160;<tspan style="fill:#cd0000;">1:</tspan><tspan style="fill:#00cd00;">2:</tspan>&#160;{solve&#160;ids}&quot;
-</text>
-<text x="10" y="340">
-</text>
-<text x="10" y="360"><tspan style="fill:#00cd00;">#eval&#160;main</tspan>
 </text>
 </g>
 </svg>
