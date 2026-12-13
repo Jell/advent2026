@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.2//EN" "http://www.w3.org/Graphics/SVG/1.2/DTD/svg12.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="full" xml:space="preserve" width="600" height="1240">
+<desc>Source file</desc>
+<defs><style type="text/css">
+<![CDATA[
+rect { fill:#ffffff; } 
+g { font-size: 10pt; font-family: Courier New; white-space: pre; }
+]]>
+</style></defs><g>
+<rect x="0" y="0" width="100%" height="100%"/>
+<text x="10" y="20"></text>
+<text x="10" y="20"><tspan style="font-weight:bold;fill:#7f7f7f;">diff&#160;--git&#160;a/day_03_part_1.lean&#160;b/day_03_part_2.lean</tspan>
+</text>
+<text x="10" y="40"><tspan style="font-weight:bold;fill:#7f7f7f;">index&#160;e7423b1..eddd8d8&#160;100644</tspan>
+</text>
+<text x="10" y="60"><tspan style="font-weight:bold;fill:#7f7f7f;">---&#160;a/day_03_part_1.lean</tspan>
+</text>
+<text x="10" y="80"><tspan style="font-weight:bold;fill:#7f7f7f;">+++&#160;b/day_03_part_2.lean</tspan>
+</text>
+<text x="10" y="100"><tspan style="fill:#00cdcd;">@@&#160;-26,14&#160;+26,20&#160;@@</tspan>&#160;def&#160;sample1d&#160;:=&#160;&quot;#.###
+</text>
+<text x="10" y="120">.##.#&quot;
+</text>
+<text x="10" y="140">
+</text>
+<text x="10" y="160">structure&#160;Coord&#160;where
+</text>
+<text x="10" y="180">&#160;&#160;x&#160;:&#160;<tspan style="fill:#cd0000;">Nat</tspan><tspan style="fill:#00cd00;">Int</tspan>
+</text>
+<text x="10" y="200">&#160;&#160;y&#160;:&#160;<tspan style="fill:#cd0000;">Nat</tspan><tspan style="fill:#00cd00;">Int</tspan>
+</text>
+<text x="10" y="220">deriving&#160;BEq,&#160;Repr,&#160;Hashable
+</text>
+<text x="10" y="240">
+</text>
+<text x="10" y="260"><tspan style="fill:#00cd00;">structure&#160;Rotation&#160;where</tspan>
+</text>
+<text x="10" y="280"><tspan style="fill:#00cd00;">&#160;&#160;offsetTopRight&#160;:&#160;Coord</tspan>
+</text>
+<text x="10" y="300"><tspan style="fill:#00cd00;">&#160;&#160;offsetBottomRight&#160;:&#160;Coord</tspan>
+</text>
+<text x="10" y="320"><tspan style="fill:#00cd00;">&#160;&#160;offsetBottomLleft&#160;:&#160;Coord</tspan>
+</text>
+<text x="10" y="340"><tspan style="fill:#00cd00;">deriving&#160;Repr</tspan>
+</text>
+<text x="10" y="360">
+</text>
+<text x="10" y="380">structure&#160;Square&#160;where
+</text>
+<text x="10" y="400">&#160;&#160;origin&#160;:&#160;Coord
+</text>
+<text x="10" y="420">&#160;&#160;<tspan style="fill:#cd0000;">size</tspan><tspan style="fill:#00cd00;">rotation</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">Nat</tspan><tspan style="fill:#00cd00;">Rotation</tspan>
+</text>
+<text x="10" y="440">deriving<tspan style="fill:#cd0000;">BEq,</tspan>&#160;Repr
+</text>
+<text x="10" y="460">
+</text>
+<text x="10" y="480">structure&#160;Forest&#160;where
+</text>
+<text x="10" y="500">&#160;&#160;size&#160;:&#160;Nat
+</text>
+<text x="10" y="520"><tspan style="fill:#00cdcd;">@@&#160;-50,23&#160;+56,30&#160;@@</tspan>&#160;def&#160;parseForest&#160;(m&#160;:&#160;String)&#160;:&#160;Forest&#160;:=
+</text>
+<text x="10" y="540">&#160;&#160;&#160;&#160;return&#160;⟨lines.length,&#160;coords.toList⟩
+</text>
+<text x="10" y="560">
+</text>
+<text x="10" y="580">
+</text>
+<text x="10" y="600">def&#160;findSquaresOfSize&#160;<tspan style="fill:#cd0000;">(size</tspan><tspan style="fill:#00cd00;">(rotation</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">Nat)</tspan><tspan style="fill:#00cd00;">Rotation)</tspan>&#160;(coords&#160;:&#160;List&#160;Coord)&#160;(index&#160;:&#160;Std.HashSet&#160;Coord)&#160;(soFar&#160;:&#160;List&#160;Square)&#160;:&#160;List&#160;Square&#160;:=
+</text>
+<text x="10" y="620">&#160;&#160;match&#160;coords&#160;with
+</text>
+<text x="10" y="640">&#160;&#160;|&#160;[]&#160;=&gt;&#160;soFar
+</text>
+<text x="10" y="660">&#160;&#160;|&#160;⟨x,&#160;y⟩&#160;::&#160;coords'&#160;=&gt;&#160;findSquaresOfSize&#160;<tspan style="fill:#cd0000;">size</tspan><tspan style="fill:#00cd00;">rotation</tspan>&#160;coords'&#160;index&#160;(
+</text>
+<text x="10" y="680">&#160;&#160;&#160;&#160;&#160;if&#160;index.contains&#160;⟨x&#160;+&#160;<tspan style="fill:#cd0000;">size,&#160;y⟩</tspan><tspan style="fill:#00cd00;">rotation.offsetTopRight.x,&#160;y&#160;+&#160;rotation.offsetTopRight.y⟩</tspan>&#160;&amp;&amp;
+</text>
+<text x="10" y="700">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;index.contains&#160;<tspan style="fill:#cd0000;">⟨x,</tspan><tspan style="fill:#00cd00;">⟨x&#160;+&#160;rotation.offsetBottomRight.x,</tspan>&#160;y&#160;+&#160;<tspan style="fill:#cd0000;">size⟩</tspan><tspan style="fill:#00cd00;">rotation.offsetBottomRight.y⟩</tspan>&#160;&amp;&amp;
+</text>
+<text x="10" y="720">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;index.contains&#160;⟨x&#160;+&#160;<tspan style="fill:#cd0000;">size,</tspan><tspan style="fill:#00cd00;">rotation.offsetBottomLleft.x,</tspan>&#160;y&#160;+&#160;<tspan style="fill:#cd0000;">size⟩</tspan><tspan style="fill:#00cd00;">rotation.offsetBottomLleft.y⟩</tspan>
+</text>
+<text x="10" y="740">&#160;&#160;&#160;&#160;&#160;then&#160;⟨⟨x,&#160;y⟩,&#160;<tspan style="fill:#cd0000;">size⟩</tspan><tspan style="fill:#00cd00;">rotation⟩</tspan>&#160;::&#160;soFar
+</text>
+<text x="10" y="760">&#160;&#160;&#160;&#160;&#160;else&#160;soFar
+</text>
+<text x="10" y="780">&#160;&#160;&#160;)
+</text>
+<text x="10" y="800"><tspan style="fill:#00cd00;">def&#160;rotationsOfSize&#160;(n&#160;:&#160;Nat)&#160;:&#160;List&#160;Rotation&#160;:=</tspan>
+</text>
+<text x="10" y="820"><tspan style="fill:#00cd00;">&#160;&#160;Id.run&#160;do</tspan>
+</text>
+<text x="10" y="840"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;mut&#160;rotations&#160;:&#160;List&#160;Rotation&#160;:=&#160;[]</tspan>
+</text>
+<text x="10" y="860"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;for&#160;offset&#160;in&#160;0...=n-1&#160;do</tspan>
+</text>
+<text x="10" y="880"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;rotations&#160;:=&#160;⟨⟨n&#160;-&#160;offset,&#160;offset⟩,&#160;⟨n&#160;-&#160;2*offset,&#160;n⟩,&#160;⟨-offset,&#160;n&#160;-&#160;offset⟩⟩&#160;::&#160;rotations</tspan>
+</text>
+<text x="10" y="900"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;return&#160;rotations</tspan>
+</text>
+<text x="10" y="920">
+</text>
+<text x="10" y="940">def&#160;findSquares&#160;(forest&#160;:&#160;Forest)&#160;:&#160;List&#160;Square&#160;:=
+</text>
+<text x="10" y="960">&#160;&#160;Id.run&#160;do
+</text>
+<text x="10" y="980">&#160;&#160;&#160;&#160;&#160;let&#160;index&#160;:=&#160;Std.HashSet.ofList&#160;forest.trees
+</text>
+<text x="10" y="1000">&#160;&#160;&#160;&#160;&#160;let&#160;mut&#160;squares&#160;:&#160;List&#160;Square&#160;:=&#160;[]
+</text>
+<text x="10" y="1020">&#160;&#160;&#160;&#160;&#160;for&#160;size&#160;in&#160;1...=forest.size&#160;do
+</text>
+<text x="10" y="1040">&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan style="fill:#00cd00;">for&#160;rotation&#160;in&#160;rotationsOfSize&#160;size&#160;do</tspan>
+</text>
+<text x="10" y="1060">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;squares&#160;:=&#160;findSquaresOfSize&#160;<tspan style="fill:#cd0000;">size</tspan><tspan style="fill:#00cd00;">rotation</tspan>&#160;forest.trees&#160;index&#160;squares
+</text>
+<text x="10" y="1080">&#160;&#160;&#160;&#160;&#160;return&#160;squares
+</text>
+<text x="10" y="1100">
+</text>
+<text x="10" y="1120">def&#160;solve&#160;:=&#160;List.length&#160;∘&#160;findSquares
+</text>
+<text x="10" y="1140"><tspan style="fill:#00cdcd;">@@&#160;-74,4&#160;+87,4&#160;@@</tspan>&#160;def&#160;solve&#160;:=&#160;List.length&#160;∘&#160;findSquares
+</text>
+<text x="10" y="1160">def&#160;main&#160;:&#160;IO&#160;Unit&#160;:=&#160;do
+</text>
+<text x="10" y="1180">&#160;&#160;let&#160;input&#160;&lt;-&#160;IO.FS.readFile&#160;&quot;../inputs/day3.txt&quot;
+</text>
+<text x="10" y="1200">&#160;&#160;let&#160;forest&#160;:=&#160;parseForest&#160;input
+</text>
+<text x="10" y="1220">&#160;&#160;println!&#160;s!&quot;Day&#160;03&#160;-&#160;Part&#160;<tspan style="fill:#cd0000;">1:</tspan><tspan style="fill:#00cd00;">2:</tspan>&#160;{solve&#160;forest}&quot;
+</text>
+</g>
+</svg>
+<!-- SVG generated by ansifilter 2.22, http://andre-simon.de/ -->

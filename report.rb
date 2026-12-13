@@ -5,6 +5,7 @@ langs = Dir.glob('in_*').map { |d| d.gsub("in_", "") }.sort
 solutions = {
   "Day 01" => { part1: "30132480", part2: "13971330" },
   "Day 02" => { part1: "3895", part2: "6337" },
+  "Day 03" => { part1: "349", part2: "1862" },
 }
 
 results = {}
