@@ -7,7 +7,7 @@ DIFFS := $(shell ls | grep -e "day_.._part." | grep -o "day_.." | sort | uniq)
 .PHONY: $(MAIN_FILES) $(DIFFS) README.md
 
 $(MAIN_FILES):
-	lake env lean --run $@
+	lake exe $(basename $@)
 
 README.md:
 	echo "# In Lean\n" > README.md

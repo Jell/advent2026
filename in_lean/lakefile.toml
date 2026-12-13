@@ -1,5 +1,29 @@
 name = "in_lean"
 
+[[lean_exe]]
+name = "day_01_part_1"
+
+[[lean_exe]]
+name = "day_01_part_2"
+
+[[lean_exe]]
+name = "day_02_part_1"
+
+[[lean_exe]]
+name = "day_02_part_2"
+
+[[lean_exe]]
+name = "day_03_part_1"
+
+[[lean_exe]]
+name = "day_03_part_2"
+
+[[lean_exe]]
+name = "day_04_part_1"
+
+[[lean_exe]]
+name = "day_04_part_2"
+
 [[require]]
 name = "batteries"
 scope = "leanprover-community"
