@@ -3,6 +3,7 @@
 |          |lean      |
 |:---:     |:---:     |
 |Day 01    |⭐⭐        |
+|Day 02    |⭐⭐        |
 
 
 ## Dependencies
