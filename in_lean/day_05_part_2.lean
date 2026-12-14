@@ -58,13 +58,11 @@ def step (startingOutcomes : Std.HashSet (Fin 10000)) (buttons : List Button) : 
 def set_of_all_fin_10000 := Std.HashSet.ofList (List.finRange 10000)
 
 def explore (remainingStates : Std.HashSet (Fin 10000)) (currentStates : Std.HashSet (Fin 10000)) (buttons : List Button) : Std.HashSet (Fin 10000) :=
-  if remainingStates.isEmpty
-  then currentStates -- covered the entire Fin 10000 space!
-  else let newStates := step currentStates buttons
-       let newRemainingState := remainingStates.diff newStates
-       if newRemainingState.size < remainingStates.size
-       then explore newRemainingState (currentStates ∪ newStates) buttons
-       else currentStates
+  let newStates := step currentStates buttons
+  let newRemainingState := remainingStates.diff newStates
+  if newRemainingState.size < remainingStates.size
+  then explore newRemainingState (currentStates ∪ newStates) buttons
+  else currentStates
 termination_by remainingStates.size
 
 def solve (buttons : List Button) : Nat :=
