@@ -33,3 +33,7 @@ name = "day_05_part_2"
 [[require]]
 name = "batteries"
 scope = "leanprover-community"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.2//EN" "http://www.w3.org/Graphics/SVG/1.2/DTD/svg12.dtd">
-<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="full" xml:space="preserve" width="600" height="620">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="full" xml:space="preserve" width="600" height="880">
 <desc>Source file</desc>
 <defs><style type="text/css">
 <![CDATA[
@@ -12,13 +12,13 @@ g { font-size: 10pt; font-family: Courier New; white-space: pre; }
 <text x="10" y="20"></text>
 <text x="10" y="20"><tspan style="font-weight:bold;fill:#7f7f7f;">diff&#160;--git&#160;a/day_05_part_1.lean&#160;b/day_05_part_2.lean</tspan>
 </text>
-<text x="10" y="40"><tspan style="font-weight:bold;fill:#7f7f7f;">index&#160;0144bf1..b167999&#160;100644</tspan>
+<text x="10" y="40"><tspan style="font-weight:bold;fill:#7f7f7f;">index&#160;0144bf1..7fe7c80&#160;100644</tspan>
 </text>
 <text x="10" y="60"><tspan style="font-weight:bold;fill:#7f7f7f;">---&#160;a/day_05_part_1.lean</tspan>
 </text>
 <text x="10" y="80"><tspan style="font-weight:bold;fill:#7f7f7f;">+++&#160;b/day_05_part_2.lean</tspan>
 </text>
-<text x="10" y="100"><tspan style="fill:#00cdcd;">@@&#160;-45,22&#160;+45,21&#160;@@</tspan>&#160;def&#160;parseButtons&#160;(input&#160;:&#160;String)&#160;:&#160;List&#160;Button&#160;:=
+<text x="10" y="100"><tspan style="fill:#00cdcd;">@@&#160;-45,22&#160;+45,32&#160;@@</tspan>&#160;def&#160;parseButtons&#160;(input&#160;:&#160;String)&#160;:&#160;List&#160;Button&#160;:=
 </text>
 <text x="10" y="120">
 </text>
@@ -26,49 +26,75 @@ g { font-size: 10pt; font-family: Courier New; white-space: pre; }
 </text>
 <text x="10" y="160">
 </text>
-<text x="10" y="180"><tspan style="fill:#00cd00;">partial</tspan>&#160;def&#160;<tspan style="fill:#cd0000;">cartesian&#160;:&#160;List&#160;(List&#160;α)&#160;-&gt;&#160;List&#160;(List&#160;α)</tspan>
+<text x="10" y="180">def&#160;<tspan style="fill:#cd0000;">cartesian</tspan><tspan style="fill:#00cd00;">step&#160;(startingOutcomes&#160;:&#160;Std.HashSet&#160;(Fin&#160;10000))&#160;(buttons</tspan>&#160;:&#160;List&#160;<tspan style="fill:#cd0000;">(List&#160;α)&#160;-&gt;&#160;List&#160;(List&#160;α)</tspan>
 </text>
 <text x="10" y="200"><tspan style="fill:#cd0000;">&#160;|&#160;[]&#160;=&gt;&#160;[[]]</tspan>
 </text>
-<text x="10" y="220"><tspan style="fill:#cd0000;">&#160;|&#160;xs&#160;::&#160;xss&#160;=&gt;&#160;xs.flatMap&#160;fun&#160;x&#160;=&gt;&#160;(cartesian&#160;xss).map&#160;fun&#160;tail&#160;=&gt;&#160;x&#160;::&#160;tail</tspan>
+<text x="10" y="220"><tspan style="fill:#cd0000;">&#160;|&#160;xs&#160;::&#160;xss&#160;=&gt;&#160;xs.flatMap&#160;fun&#160;x</tspan><tspan style="fill:#00cd00;">Button)&#160;:&#160;Std.HashSet&#160;(Fin&#160;10000)&#160;:=</tspan>
 </text>
-<text x="10" y="240">
+<text x="10" y="240"><tspan style="fill:#00cd00;">&#160;&#160;startingOutcomes.toList.flatMap&#160;(fun&#160;state</tspan>&#160;=&gt;
 </text>
-<text x="10" y="260"><tspan style="fill:#cd0000;">def&#160;tryAllTheButtonsUpTo&#160;(n</tspan><tspan style="fill:#00cd00;">explore&#160;(startingOutcomes</tspan>&#160;:&#160;<tspan style="fill:#00cd00;">Std.HashSet</tspan>&#160;Nat)&#160;(buttons&#160;:&#160;List&#160;Button)&#160;&#160;:&#160;Std.HashSet&#160;Nat&#160;:=
+<text x="10" y="260">&#160;&#160;&#160;&#160;<tspan style="fill:#cd0000;">(cartesian&#160;xss).map&#160;fun&#160;tail</tspan><tspan style="fill:#00cd00;">buttons.filterMap&#160;(fun&#160;button</tspan>&#160;=&gt;
 </text>
-<text x="10" y="280">&#160;&#160;Id.run&#160;do
+<text x="10" y="280">&#160;&#160;&#160;&#160;&#160;&#160;<tspan style="fill:#cd0000;">x&#160;::&#160;tail</tspan><tspan style="fill:#00cd00;">let&#160;newState&#160;:=&#160;run&#160;state.toNat&#160;button</tspan>
 </text>
-<text x="10" y="300">&#160;&#160;&#160;&#160;let&#160;mut&#160;outcomes<tspan style="fill:#cd0000;">:&#160;Std.HashSet&#160;Nat</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">.ofList&#160;[0]</tspan><tspan style="fill:#00cd00;">startingOutcomes</tspan>
+<text x="10" y="300"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;if&#160;h&#160;:&#160;newState&#160;&lt;&#160;10000</tspan>
 </text>
-<text x="10" y="320">&#160;&#160;&#160;&#160;for&#160;<tspan style="fill:#cd0000;">i</tspan><tspan style="fill:#00cd00;">state</tspan>&#160;in&#160;<tspan style="fill:#cd0000;">0...=n</tspan><tspan style="fill:#00cd00;">startingOutcomes.toList</tspan>&#160;do
+<text x="10" y="320"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;then&#160;some&#160;(⟨newState,&#160;h⟩&#160;:&#160;Fin&#160;10000)</tspan>
 </text>
-<text x="10" y="340">&#160;&#160;&#160;&#160;&#160;&#160;for&#160;<tspan style="fill:#cd0000;">combo</tspan><tspan style="fill:#00cd00;">command</tspan>&#160;in<tspan style="fill:#cd0000;">List.replicate&#160;i</tspan>&#160;buttons<tspan style="fill:#cd0000;">|&gt;&#160;cartesian</tspan>&#160;do
+<text x="10" y="340"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;else&#160;none</tspan>
 </text>
-<text x="10" y="360">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan style="fill:#00cd00;">let&#160;newState&#160;:=&#160;run&#160;state&#160;command</tspan>
+<text x="10" y="360"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;)</tspan>
 </text>
-<text x="10" y="380"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;newState&#160;&lt;&#160;10000&#160;then</tspan>&#160;outcomes&#160;:=&#160;outcomes.insert&#160;<tspan style="fill:#cd0000;">(eval&#160;0&#160;combo)</tspan><tspan style="fill:#00cd00;">newState</tspan>
+<text x="10" y="380"><tspan style="fill:#00cd00;">&#160;&#160;)&#160;|&gt;&#160;.ofList</tspan>
 </text>
-<text x="10" y="400"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;if&#160;outcomes&#160;==&#160;startingOutcomes</tspan>
+<text x="10" y="400">
 </text>
-<text x="10" y="420"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;then</tspan>&#160;return&#160;outcomes
+<text x="10" y="420">def&#160;<tspan style="fill:#cd0000;">tryAllTheButtonsUpTo&#160;(n</tspan><tspan style="fill:#00cd00;">set_of_all_fin_10000&#160;:=&#160;Std.HashSet.ofList&#160;(List.finRange&#160;10000)</tspan>
 </text>
-<text x="10" y="440">&#160;&#160;&#160;&#160;<tspan style="fill:#00cd00;">else&#160;return&#160;explore&#160;outcomes&#160;buttons</tspan>
+<text x="10" y="440">
 </text>
-<text x="10" y="460">
+<text x="10" y="460"><tspan style="fill:#00cd00;">def&#160;explore&#160;(remainingStates</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">Nat)</tspan><tspan style="fill:#00cd00;">Std.HashSet&#160;(Fin&#160;10000))&#160;(currentStates&#160;:&#160;Std.HashSet&#160;(Fin&#160;10000))</tspan>&#160;(buttons&#160;:&#160;List&#160;Button)&#160;:&#160;Std.HashSet&#160;<tspan style="fill:#cd0000;">Nat</tspan><tspan style="fill:#00cd00;">(Fin&#160;10000)</tspan>&#160;:=
 </text>
-<text x="10" y="480">def&#160;solve&#160;(buttons&#160;:&#160;List&#160;Button)&#160;:&#160;Nat&#160;:=
+<text x="10" y="480">&#160;&#160;<tspan style="fill:#cd0000;">Id.run&#160;do</tspan><tspan style="fill:#00cd00;">if&#160;remainingStates.isEmpty</tspan>
 </text>
-<text x="10" y="500">&#160;&#160;&#160;buttons&#160;|&gt;&#160;<tspan style="fill:#cd0000;">tryAllTheButtonsUpTo&#160;3</tspan><tspan style="fill:#00cd00;">explore&#160;(Std.HashSet.ofList&#160;[0])</tspan>&#160;|&gt;.toList&#160;|&gt;.sum
+<text x="10" y="500"><tspan style="fill:#00cd00;">&#160;&#160;then&#160;currentStates&#160;--&#160;covered&#160;the&#160;entire&#160;Fin&#160;10000&#160;space!</tspan>
 </text>
-<text x="10" y="520">
+<text x="10" y="520"><tspan style="fill:#00cd00;">&#160;&#160;else</tspan>&#160;let&#160;<tspan style="fill:#cd0000;">mut&#160;outcomes&#160;:&#160;Std.HashSet&#160;Nat</tspan><tspan style="fill:#00cd00;">newStates</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">.ofList&#160;[0]</tspan>
 </text>
-<text x="10" y="540">def&#160;main&#160;:&#160;IO&#160;Unit&#160;:=&#160;do
+<text x="10" y="540"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;for&#160;i&#160;in&#160;0...=n&#160;do</tspan>
 </text>
-<text x="10" y="560">&#160;&#160;let&#160;input&#160;&lt;-&#160;IO.FS.readFile&#160;&quot;../inputs/day5.txt&quot;
+<text x="10" y="560"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;for&#160;combo&#160;in&#160;List.replicate&#160;i</tspan><tspan style="fill:#00cd00;">step&#160;currentStates</tspan>&#160;buttons
 </text>
-<text x="10" y="580">&#160;&#160;let&#160;buttons&#160;:=&#160;parseButtons&#160;input
+<text x="10" y="580">&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan style="fill:#cd0000;">|&gt;&#160;cartesian&#160;do</tspan>
 </text>
-<text x="10" y="600">&#160;&#160;println!&#160;s!&quot;Day&#160;05&#160;-&#160;Part&#160;<tspan style="fill:#cd0000;">1:</tspan><tspan style="fill:#00cd00;">2:</tspan>&#160;{solve&#160;buttons}&quot;
+<text x="10" y="600"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;outcomes</tspan><tspan style="fill:#00cd00;">let&#160;newRemainingState</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">outcomes.insert&#160;(eval&#160;0&#160;combo)</tspan>
+</text>
+<text x="10" y="620"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;return&#160;outcomes</tspan><tspan style="fill:#00cd00;">remainingStates.diff&#160;newStates</tspan>
+</text>
+<text x="10" y="640"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;newRemainingState.size&#160;&lt;&#160;remainingStates.size</tspan>
+</text>
+<text x="10" y="660"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;then&#160;explore&#160;newRemainingState&#160;(currentStates&#160;∪&#160;newStates)&#160;buttons</tspan>
+</text>
+<text x="10" y="680"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;else&#160;currentStates</tspan>
+</text>
+<text x="10" y="700"><tspan style="fill:#00cd00;">termination_by&#160;remainingStates.size</tspan>
+</text>
+<text x="10" y="720">
+</text>
+<text x="10" y="740">def&#160;solve&#160;(buttons&#160;:&#160;List&#160;Button)&#160;:&#160;Nat&#160;:=
+</text>
+<text x="10" y="760">&#160;&#160;&#160;buttons&#160;|&gt;&#160;<tspan style="fill:#cd0000;">tryAllTheButtonsUpTo&#160;3</tspan><tspan style="fill:#00cd00;">explore&#160;set_of_all_fin_10000&#160;(Std.HashSet.ofList&#160;[0])</tspan>&#160;|&gt;.toList&#160;<tspan style="fill:#cd0000;">|&gt;.sum</tspan><tspan style="fill:#00cd00;">|&gt;.foldl&#160;(fun&#160;mem&#160;i&#160;=&gt;&#160;mem&#160;+&#160;i.toNat)&#160;0</tspan>
+</text>
+<text x="10" y="780">
+</text>
+<text x="10" y="800">def&#160;main&#160;:&#160;IO&#160;Unit&#160;:=&#160;do
+</text>
+<text x="10" y="820">&#160;&#160;let&#160;input&#160;&lt;-&#160;IO.FS.readFile&#160;&quot;../inputs/day5.txt&quot;
+</text>
+<text x="10" y="840">&#160;&#160;let&#160;buttons&#160;:=&#160;parseButtons&#160;input
+</text>
+<text x="10" y="860">&#160;&#160;println!&#160;s!&quot;Day&#160;05&#160;-&#160;Part&#160;<tspan style="fill:#cd0000;">1:</tspan><tspan style="fill:#00cd00;">2:</tspan>&#160;{solve&#160;buttons}&quot;
 </text>
 </g>
 </svg>

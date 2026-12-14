@@ -45,19 +45,30 @@ def parseButtons (input : String) : List Button :=
 
 def sampleButtons := parseButtons sample
 
-partial def explore (startingOutcomes : Std.HashSet Nat) (buttons : List Button)  : Std.HashSet Nat :=
-  Id.run do
-    let mut outcomes := startingOutcomes
-    for state in startingOutcomes.toList do
-      for command in buttons do
-        let newState := run state command
-        if newState < 10000 then outcomes := outcomes.insert newState
-    if outcomes == startingOutcomes
-    then return outcomes
-    else return explore outcomes buttons
+def step (startingOutcomes : Std.HashSet (Fin 10000)) (buttons : List Button) : Std.HashSet (Fin 10000) :=
+  startingOutcomes.toList.flatMap (fun state =>
+    buttons.filterMap (fun button =>
+      let newState := run state.toNat button
+      if h : newState < 10000
+      then some (⟨newState, h⟩ : Fin 10000)
+      else none
+    )
+  ) |> .ofList
+
+def set_of_all_fin_10000 := Std.HashSet.ofList (List.finRange 10000)
+
+def explore (remainingStates : Std.HashSet (Fin 10000)) (currentStates : Std.HashSet (Fin 10000)) (buttons : List Button) : Std.HashSet (Fin 10000) :=
+  if remainingStates.isEmpty
+  then currentStates -- covered the entire Fin 10000 space!
+  else let newStates := step currentStates buttons
+       let newRemainingState := remainingStates.diff newStates
+       if newRemainingState.size < remainingStates.size
+       then explore newRemainingState (currentStates ∪ newStates) buttons
+       else currentStates
+termination_by remainingStates.size
 
 def solve (buttons : List Button) : Nat :=
-   buttons |> explore (Std.HashSet.ofList [0]) |>.toList |>.sum
+   buttons |> explore set_of_all_fin_10000 (Std.HashSet.ofList [0]) |>.toList |>.foldl (fun mem i => mem + i.toNat) 0
 
 def main : IO Unit := do
   let input <- IO.FS.readFile "../inputs/day5.txt"
