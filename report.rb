@@ -8,7 +8,7 @@ solutions = {
   "Day 03" => { part1: "349", part2: "1862" },
   "Day 04" => { part1: "8135", part2: "1782" },
   "Day 05" => { part1: "21013", part2: "39895704" },
-  "Day 06" => { part1: "215", part2: "xxxx" },
+  "Day 06" => { part1: "215", part2: "37,52" },
 }
 
 results = {}

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.2//EN" "http://www.w3.org/Graphics/SVG/1.2/DTD/svg12.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="full" xml:space="preserve" width="600" height="2060">
+<desc>Source file</desc>
+<defs><style type="text/css">
+<![CDATA[
+rect { fill:#ffffff; } 
+g { font-size: 10pt; font-family: Courier New; white-space: pre; }
+]]>
+</style></defs><g>
+<rect x="0" y="0" width="100%" height="100%"/>
+<text x="10" y="20"></text>
+<text x="10" y="20"><tspan style="font-weight:bold;fill:#7f7f7f;">diff&#160;--git&#160;a/day_06_part_1.lean&#160;b/day_06_part_2.lean</tspan>
+</text>
+<text x="10" y="40"><tspan style="font-weight:bold;fill:#7f7f7f;">index&#160;a22d79e..9e3b7ad&#160;100644</tspan>
+</text>
+<text x="10" y="60"><tspan style="font-weight:bold;fill:#7f7f7f;">---&#160;a/day_06_part_1.lean</tspan>
+</text>
+<text x="10" y="80"><tspan style="font-weight:bold;fill:#7f7f7f;">+++&#160;b/day_06_part_2.lean</tspan>
+</text>
+<text x="10" y="100"><tspan style="fill:#00cdcd;">@@&#160;-136,8&#160;+136,62&#160;@@</tspan>&#160;def&#160;solveGridLoop&#160;(unprocessedInstructions&#160;:&#160;InstructionSet)&#160;(alreadySolved&#160;:&#160;So
+</text>
+<text x="10" y="120">&#160;&#160;&#160;&#160;else&#160;return&#160;⟨solved,&#160;nextGrid⟩
+</text>
+<text x="10" y="140">termination_by&#160;unprocessedInstructions.size
+</text>
+<text x="10" y="160">
+</text>
+<text x="10" y="180">def&#160;<tspan style="fill:#00cd00;">identity&#160;:&#160;Coord&#160;-&gt;&#160;Coord&#160;|&#160;⟨x,&#160;y⟩&#160;=&gt;&#160;⟨x,&#160;y⟩</tspan>
+</text>
+<text x="10" y="200">
+</text>
+<text x="10" y="220"><tspan style="fill:#00cd00;">def&#160;clockwise&#160;:&#160;Coord&#160;→&#160;Coord&#160;|&#160;⟨x,&#160;y⟩&#160;=&gt;&#160;⟨y,&#160;-x⟩</tspan>
+</text>
+<text x="10" y="240"><tspan style="fill:#00cd00;">def&#160;counterclockwise&#160;:&#160;Coord&#160;→&#160;Coord&#160;|&#160;⟨x,&#160;y⟩&#160;=&gt;&#160;⟨-y,&#160;x⟩</tspan>
+</text>
+<text x="10" y="260"><tspan style="fill:#00cd00;">def&#160;rotate180&#160;:&#160;Coord&#160;→&#160;Coord&#160;|&#160;⟨x,&#160;y⟩&#160;=&gt;&#160;⟨-x,&#160;-y⟩</tspan>
+</text>
+<text x="10" y="280">
+</text>
+<text x="10" y="300"><tspan style="fill:#00cd00;">def&#160;mirrorX&#160;:&#160;Coord&#160;→&#160;Coord&#160;|&#160;⟨x,&#160;y⟩&#160;=&gt;&#160;⟨-x,&#160;y⟩</tspan>
+</text>
+<text x="10" y="320"><tspan style="fill:#00cd00;">def&#160;mirrorY&#160;:&#160;Coord&#160;→&#160;Coord&#160;|&#160;⟨x,&#160;y⟩&#160;=&gt;&#160;⟨x,&#160;-y⟩</tspan>
+</text>
+<text x="10" y="340"><tspan style="fill:#00cd00;">def&#160;mirrorDiag&#160;:&#160;Coord&#160;→&#160;Coord&#160;|&#160;⟨x,&#160;y⟩&#160;=&gt;&#160;⟨y,&#160;x⟩</tspan>
+</text>
+<text x="10" y="360">
+</text>
+<text x="10" y="380"><tspan style="fill:#00cd00;">def&#160;Coord.add&#160;(a&#160;b&#160;:&#160;Coord)&#160;:&#160;Coord&#160;:=</tspan>
+</text>
+<text x="10" y="400"><tspan style="fill:#00cd00;">&#160;&#160;⟨a.x&#160;+&#160;b.x,&#160;a.y&#160;+&#160;b.y⟩</tspan>
+</text>
+<text x="10" y="420">
+</text>
+<text x="10" y="440"><tspan style="fill:#00cd00;">instance&#160;:&#160;Add&#160;Coord&#160;where</tspan>
+</text>
+<text x="10" y="460"><tspan style="fill:#00cd00;">&#160;&#160;add&#160;:=&#160;Coord.add</tspan>
+</text>
+<text x="10" y="480">
+</text>
+<text x="10" y="500"><tspan style="fill:#00cd00;">def&#160;allPossibleTransforms&#160;:&#160;List&#160;(Coord&#160;→&#160;Coord)&#160;:=</tspan>
+</text>
+<text x="10" y="520"><tspan style="fill:#00cd00;">&#160;&#160;[identity,&#160;clockwise,&#160;counterclockwise,&#160;rotate180].flatMap&#160;fun&#160;rot&#160;=&gt;</tspan>
+</text>
+<text x="10" y="540"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;[identity,&#160;mirrorX,&#160;mirrorY,&#160;mirrorDiag].map&#160;fun&#160;flip&#160;=&gt;</tspan>
+</text>
+<text x="10" y="560"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;rot&#160;∘&#160;flip</tspan>
+</text>
+<text x="10" y="580">
+</text>
+<text x="10" y="600"><tspan style="fill:#00cd00;">structure&#160;Triangle&#160;:&#160;Type&#160;where</tspan>
+</text>
+<text x="10" y="620"><tspan style="fill:#00cd00;">&#160;&#160;a&#160;:&#160;Coord</tspan>
+</text>
+<text x="10" y="640"><tspan style="fill:#00cd00;">&#160;&#160;b&#160;:&#160;Coord</tspan>
+</text>
+<text x="10" y="660"><tspan style="fill:#00cd00;">&#160;&#160;c&#160;:&#160;Coord</tspan>
+</text>
+<text x="10" y="680"><tspan style="fill:#00cd00;">deriving&#160;Repr</tspan>
+</text>
+<text x="10" y="700">
+</text>
+<text x="10" y="720"><tspan style="fill:#00cd00;">def&#160;findTranslation?&#160;(t1&#160;t2&#160;:&#160;Triangle)&#160;:&#160;Option&#160;Coord&#160;:=</tspan>
+</text>
+<text x="10" y="740"><tspan style="fill:#00cd00;">&#160;&#160;match&#160;t1,&#160;t2&#160;with</tspan>
+</text>
+<text x="10" y="760"><tspan style="fill:#00cd00;">&#160;&#160;|&#160;⟨a1,&#160;b1,&#160;c1⟩,&#160;⟨a2,&#160;b2,&#160;c2⟩&#160;=&gt;</tspan>
+</text>
+<text x="10" y="780"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;let&#160;dx&#160;:=&#160;a2.x&#160;-&#160;a1.x</tspan>
+</text>
+<text x="10" y="800"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;let&#160;dy&#160;:=&#160;a2.y&#160;-&#160;a1.y</tspan>
+</text>
+<text x="10" y="820"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;if&#160;dx&#160;&gt;=&#160;0&#160;&amp;&amp;</tspan>
+</text>
+<text x="10" y="840"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;dy&#160;&gt;=&#160;0&#160;&amp;&amp;</tspan>
+</text>
+<text x="10" y="860"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;b2.x&#160;-&#160;b1.x&#160;=&#160;dx&#160;&amp;&amp;&#160;c2.x&#160;-&#160;c1.x&#160;=&#160;dx&#160;&amp;&amp;</tspan>
+</text>
+<text x="10" y="880"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;b2.y&#160;-&#160;b1.y&#160;=&#160;dy&#160;&amp;&amp;&#160;c2.y&#160;-&#160;c1.y&#160;=&#160;dy</tspan>
+</text>
+<text x="10" y="900"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;then&#160;some&#160;⟨dx,&#160;dy⟩</tspan>
+</text>
+<text x="10" y="920"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;else&#160;none</tspan>
+</text>
+<text x="10" y="940">
+</text>
+<text x="10" y="960"><tspan style="fill:#00cd00;">def&#160;findTransform?&#160;(source&#160;target&#160;:&#160;Triangle)&#160;:&#160;Option&#160;(Coord&#160;→&#160;Coord)&#160;:=</tspan>
+</text>
+<text x="10" y="980"><tspan style="fill:#00cd00;">&#160;&#160;match&#160;source&#160;with</tspan>
+</text>
+<text x="10" y="1000"><tspan style="fill:#00cd00;">&#160;&#160;|&#160;⟨⟨x1,&#160;y1⟩,⟨x2,&#160;y2⟩,⟨x3,&#160;y3⟩⟩&#160;=&gt;</tspan>
+</text>
+<text x="10" y="1020"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;allPossibleTransforms.findSome?&#160;fun&#160;r&#160;=&gt;</tspan>
+</text>
+<text x="10" y="1040"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;sourceRotated&#160;:&#160;Triangle&#160;:=&#160;⟨r&#160;⟨x1,&#160;y1⟩,r&#160;⟨x2,&#160;y2⟩,r&#160;⟨x3,&#160;y3⟩⟩</tspan>
+</text>
+<text x="10" y="1060"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;let&#160;some&#160;t&#160;:=&#160;findTranslation?&#160;sourceRotated&#160;target</tspan>
+</text>
+<text x="10" y="1080"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;then&#160;some&#160;((·&#160;+&#160;t)&#160;∘&#160;r)</tspan>
+</text>
+<text x="10" y="1100"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;else&#160;none</tspan>
+</text>
+<text x="10" y="1120">
+</text>
+<text x="10" y="1140"><tspan style="fill:#00cd00;">def&#160;lookupCoord&#160;(solved&#160;:&#160;List&#160;(Coord&#160;×&#160;Nat))&#160;(idx&#160;:&#160;Nat):&#160;Except&#160;String&#160;Coord&#160;:=</tspan>
+</text>
+<text x="10" y="1160"><tspan style="fill:#00cd00;">&#160;&#160;do&#160;let&#160;some&#160;coord&#160;:=&#160;solved.findSome?&#160;fun&#160;⟨c,&#160;i⟩&#160;=&gt;&#160;if&#160;i&#160;==&#160;idx&#160;then&#160;some&#160;c&#160;else&#160;none</tspan>
+</text>
+<text x="10" y="1180"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;|&#160;←.error&#160;s!&quot;failed&#160;to&#160;find&#160;coord&#160;for&#160;id&#160;{idx}&quot;</tspan>
+</text>
+<text x="10" y="1200"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;return&#160;coord</tspan>
+</text>
+<text x="10" y="1220">
+</text>
+<text x="10" y="1240"><tspan style="fill:#00cd00;">def</tspan>&#160;solve&#160;(instructions&#160;:&#160;InstructionSet)&#160;:&#160;Except&#160;String&#160;<tspan style="fill:#cd0000;">Nat</tspan><tspan style="fill:#00cd00;">Coord</tspan>&#160;:=
+</text>
+<text x="10" y="1260">&#160;&#160;do
+</text>
+<text x="10" y="1280">&#160;&#160;&#160;&#160;<tspan style="fill:#00cd00;">--&#160;solve&#160;grid</tspan>
+</text>
+<text x="10" y="1300">&#160;&#160;&#160;&#160;let&#160;nodes&#160;:=&#160;instructions.keys
+</text>
+<text x="10" y="1320">&#160;&#160;&#160;&#160;let&#160;gridSize&#160;:=&#160;nodes.length.sqrt
+</text>
+<text x="10" y="1340">&#160;&#160;&#160;&#160;let&#160;middle&#160;:=&#160;gridSize&#160;/&#160;2
+</text>
+<text x="10" y="1360"><tspan style="fill:#00cdcd;">@@&#160;-146,14&#160;+200,27&#160;@@</tspan>&#160;def&#160;solve&#160;(instructions&#160;:&#160;InstructionSet)&#160;:&#160;Except&#160;String&#160;Nat&#160;:=
+</text>
+<text x="10" y="1380">&#160;&#160;&#160;&#160;let&#160;mut&#160;grid&#160;:&#160;Grid&#160;:=&#160;∅
+</text>
+<text x="10" y="1400">&#160;&#160;&#160;&#160;for&#160;x&#160;in&#160;List.finRange&#160;gridSize&#160;do
+</text>
+<text x="10" y="1420">&#160;&#160;&#160;&#160;&#160;&#160;for&#160;y&#160;in&#160;List.finRange&#160;gridSize&#160;do
+</text>
+<text x="10" y="1440">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;grid&#160;:=&#160;grid.insert&#160;<tspan style="fill:#cd0000;">⟨x,&#160;y⟩</tspan><tspan style="fill:#00cd00;">(⟨x,&#160;y⟩)</tspan>&#160;any
+</text>
+<text x="10" y="1460">&#160;&#160;&#160;&#160;grid&#160;:=&#160;grid.applyInitialConstraints&#160;gridSize&#160;instructions
+</text>
+<text x="10" y="1480">&#160;&#160;&#160;&#160;grid&#160;:=&#160;grid.pickOneAt&#160;⟨0,&#160;0⟩<tspan style="fill:#cd0000;">--&#160;seed&#160;the&#160;loop&#160;at&#160;the&#160;top-left&#160;corner</tspan>
+</text>
+<text x="10" y="1500">&#160;&#160;&#160;&#160;let&#160;⟨solved,&#160;unsolved⟩&#160;←&#160;solveGridLoop&#160;instructions&#160;∅&#160;grid
+</text>
+<text x="10" y="1520">&#160;&#160;&#160;&#160;if&#160;¬&#160;unsolved.isEmpty&#160;then&#160;←.error&#160;s!&quot;failed&#160;to&#160;solve,&#160;remaining:&#160;{unsolved.keys}&quot;
+</text>
+<text x="10" y="1540">
+</text>
+<text x="10" y="1560">&#160;&#160;&#160;&#160;<tspan style="fill:#cd0000;">if</tspan><tspan style="fill:#00cd00;">--&#160;figure&#160;out&#160;transform</tspan>
+</text>
+<text x="10" y="1580"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;centerOffset&#160;:&#160;Coord&#160;:=&#160;⟨-middle,-middle⟩</tspan>
+</text>
+<text x="10" y="1600"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;solvedCentered&#160;:&#160;List&#160;(Coord&#160;×&#160;Nat)&#160;:=&#160;solved.toList.map&#160;(fun&#160;⟨coord,&#160;idx⟩&#160;=&gt;&#160;⟨coord&#160;+&#160;centerOffset,&#160;idx⟩)</tspan>
+</text>
+<text x="10" y="1620"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;coord1&#160;←&#160;lookupCoord&#160;solvedCentered&#160;1</tspan>
+</text>
+<text x="10" y="1640"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;coord2&#160;←&#160;lookupCoord&#160;solvedCentered&#160;2</tspan>
+</text>
+<text x="10" y="1660"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;coord3&#160;←&#160;lookupCoord&#160;solvedCentered&#160;3</tspan>
+</text>
+<text x="10" y="1680"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;sourceTriangle&#160;:&#160;Triangle&#160;:=&#160;⟨coord1,&#160;coord2,&#160;coord3⟩</tspan>
+</text>
+<text x="10" y="1700"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;--let&#160;targetTriangle&#160;:&#160;Triangle&#160;:=&#160;⟨⟨11,20⟩,&#160;⟨10,22⟩,⟨12,20⟩⟩</tspan>
+</text>
+<text x="10" y="1720"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;targetTriangle&#160;:&#160;Triangle&#160;:=&#160;⟨⟨47,30⟩,&#160;⟨29,59⟩,⟨56,35⟩⟩</tspan>
+</text>
+<text x="10" y="1740">&#160;&#160;&#160;&#160;let&#160;some&#160;<tspan style="fill:#cd0000;">center</tspan><tspan style="fill:#00cd00;">transform</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">solved.get?&#160;⟨middle,middle⟩</tspan>
+</text>
+<text x="10" y="1760"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;then&#160;return&#160;center</tspan>
+</text>
+<text x="10" y="1780"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;else</tspan><tspan style="fill:#00cd00;">findTransform?&#160;sourceTriangle&#160;targetTriangle</tspan>
+</text>
+<text x="10" y="1800"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;|</tspan>&#160;&#160;←.error&#160;&quot;failed&#160;to&#160;find&#160;<tspan style="fill:#cd0000;">center&quot;</tspan><tspan style="fill:#00cd00;">transform&quot;</tspan>
+</text>
+<text x="10" y="1820">
+</text>
+<text x="10" y="1840"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;--&#160;calculate</tspan>
+</text>
+<text x="10" y="1860"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;coord2026&#160;←&#160;lookupCoord&#160;solvedCentered&#160;2026</tspan>
+</text>
+<text x="10" y="1880"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;return&#160;transform&#160;coord2026</tspan>
+</text>
+<text x="10" y="1900">
+</text>
+<text x="10" y="1920">def&#160;main&#160;:&#160;IO&#160;Unit&#160;:=&#160;do
+</text>
+<text x="10" y="1940">&#160;&#160;let&#160;input&#160;&lt;-&#160;IO.FS.readFile&#160;&quot;../inputs/day6.txt&quot;
+</text>
+<text x="10" y="1960"><tspan style="fill:#00cdcd;">@@&#160;-161,4&#160;+228,4&#160;@@</tspan>&#160;def&#160;main&#160;:&#160;IO&#160;Unit&#160;:=&#160;do
+</text>
+<text x="10" y="1980">&#160;&#160;let&#160;out&#160;:=&#160;solve&#160;instructions
+</text>
+<text x="10" y="2000">&#160;&#160;match&#160;out&#160;with
+</text>
+<text x="10" y="2020">&#160;&#160;|&#160;.error&#160;msg&#160;=&gt;&#160;println!&#160;s!&quot;Error&#160;{msg}&quot;
+</text>
+<text x="10" y="2040">&#160;&#160;|&#160;.ok&#160;solution&#160;=&gt;&#160;println!&#160;s!&quot;Day&#160;06&#160;-&#160;Part&#160;<tspan style="fill:#cd0000;">1:&#160;{solution}&quot;</tspan><tspan style="fill:#00cd00;">2:&#160;{solution.x},{solution.y}&quot;</tspan>
+</text>
+</g>
+</svg>
+<!-- SVG generated by ansifilter 2.22, http://andre-simon.de/ -->
