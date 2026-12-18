@@ -36,14 +36,8 @@ instance : Sub Coord where
 instance : Neg Coord where
   neg := fun c => ⟨-c.x, -c.y⟩
 
-instance : HDiv Coord Nat Coord where
-  hDiv := fun (c : Coord) (n : Nat) => ⟨c.x / n, c.y/n⟩
-
 instance : HMul Coord Nat Coord where
   hMul := fun (c : Coord) (n : Nat) => ⟨c.x * n, c.y * n⟩
-
-instance : HDiv Coord Int Coord where
-  hDiv := fun (c : Coord) (n : Int) => ⟨c.x / n, c.y/n⟩
 
 instance : HMul Coord Int Coord where
   hMul := fun (c : Coord) (n : Int) => ⟨c.x * n, c.y * n⟩
@@ -86,9 +80,7 @@ def parseInstruction? (s : String) : Option Instruction :=
     if s.contains " is between "
     then let name :: bounds :: [] :=  s.splitOn " is between " | .none
          let a :: b :: [] := bounds.splitOn " and " | .none
-         return if a < b
-                then .isBetween (.inl name) (.inl a) (.inl b)
-                else .isBetween (.inl name) (.inl b) (.inl a)
+         return .isBetween (.inl name) (.inl a) (.inl b)
 
     if s.contains " from "
     then let spec :: dest :: [] :=  s.splitOn " from " | .none
@@ -96,9 +88,7 @@ def parseInstruction? (s : String) : Option Instruction :=
          let dx :: dy :: [] := diff.splitOn "," | .none
          let some x := if dx.contains "+" then (dx.drop 1).toInt? else dx.toInt? | .none
          let some y := if dy.contains "+" then (dy.drop 1).toInt? else dy.toInt? | .none
-         return if name < dest
-                then .isDistFrom (.inl name) ⟨x,y⟩ (.inl dest)
-                else .isDistFrom (.inl dest) ⟨-x,-y⟩ (.inl name)
+         return .isDistFrom (.inl name) ⟨x,y⟩ (.inl dest)
 
     else none
 
@@ -110,91 +100,12 @@ abbrev Program := List Instruction
 instance : ToString Program where
   toString := fun program => String.intercalate "\n" (program.map (·.toString))
 
-def substitute (varName : Name) (varCoord : Coord) (instruction : Instruction) : Instruction :=
-  match instruction with
-   | .isAt _ _ => instruction
-   | .isDistFrom src diff dest =>
-      Id.run do
-        let mut src' := src
-        let mut dest' := dest
-        -- src
-        if let .inl srcName := src
-        then if srcName = varName
-             then src' := .inr varCoord
-        -- dest
-        if let .inl destName := dest'
-        then if destName = varName
-             then dest' := .inr varCoord
-        -- merge
-        match src', dest' with
-         | .inl name, .inr coord => .isAt name (coord + diff)
-         | .inr coord, .inl name => .isAt name (coord - diff)
-         | _, _ => .isDistFrom src' diff dest'
-   | .isBetween c a b =>
-      Id.run do
-        let mut newA := a
-        let mut newB := b
-        let mut newC := c
-        -- branch a
-        if let .inl nameA := newA
-          then if nameA = varName
-               then newA := .inr varCoord
-        -- branch b
-        if let .inl nameB := newB
-          then if nameB = varName
-               then newB := .inr varCoord
-        -- branch c
-        if let .inl nameC := newC
-          then if nameC = varName
-               then newC := .inr varCoord
-        -- merge
-        match newC, newA, newB with
-        | .inl name, .inr coordA, .inr coordB => return .isAt name ((coordA + coordB) / 2)
-        | .inr coordC, .inl name, .inr coordB => return .isAt name ((coordC * 2) - coordB)
-        | .inr coordC, .inr coordA, .inl name => return .isAt name ((coordC * 2) - coordA)
-        | _, _, _ => return .isBetween newC newA newB
-
-abbrev Values := (Std.HashMap Name Coord)
-
-instance : ToString Values where
-  toString := fun vals => String.intercalate "\n" (vals.toList.map fun ⟨name, coord⟩ => s!"{name} => {coord}")
-
-def eval (v : Values) (instructions : Program) : Values × Program :=
-  Id.run do
-    let mut values : Values := v
-    let mut program : Program := []
-    for instruction in instructions do
-      match instruction with
-       | .isAt name coord => values := values.insert name coord
-       | _ => program := instruction :: program
-    for ⟨name, coord⟩ in values do
-      program := program.map fun instruction => substitute name coord instruction
-    if program.length < instructions.length
-    then let ⟨values', program'⟩ := eval values program
-         return ⟨values ∪ values', program'⟩
-    else return ⟨values, program⟩
-termination_by instructions.length
-
-def extractVariables (instruction : Instruction) : Std.HashSet Name :=
-  match instruction with
-  | .isAt name _ => Std.HashSet.ofList [name]
-  | .isDistFrom (.inl a) _ (.inl b) => Std.HashSet.ofList [a, b]
-  | .isDistFrom (.inr _) _ (.inl b) => Std.HashSet.ofList [b]
-  | .isDistFrom (.inl a) _ (.inr _) => Std.HashSet.ofList [a]
-  | .isDistFrom (.inr _) _ (.inr _) => Std.HashSet.ofList []
-  | .isBetween (.inl c) (.inr _) (.inr _) => Std.HashSet.ofList [c]
-  | .isBetween (.inl c) (.inr _) (.inl b) => Std.HashSet.ofList [b, c]
-  | .isBetween (.inl c) (.inl a) (.inr _) => Std.HashSet.ofList [a, c]
-  | .isBetween (.inl c) (.inl a) (.inl b) => Std.HashSet.ofList [a, b, c]
-  | .isBetween (.inr _) (.inr _) (.inr _) => Std.HashSet.ofList []
-  | .isBetween (.inr _) (.inr _) (.inl b) => Std.HashSet.ofList [b]
-  | .isBetween (.inr _) (.inl a) (.inr _) => Std.HashSet.ofList [a]
-  | .isBetween (.inr _) (.inl a) (.inl b) => Std.HashSet.ofList [a, b]
-
-
 inductive Operand : Type where
   | var : Int → Name → Operand
 deriving Repr, BEq, Hashable
+
+def Operand.name : Operand → Name
+ | .var _ name => name
 
 def Operand.toString : Operand → String
   | .var factor name => s!"({factor} * {name})"
@@ -245,36 +156,9 @@ def Instruction.toEqual (i : Instruction) : Equal :=
        | .inr bCoord => right := right + bCoord
        return ⟨left, right⟩
 
-def Equal.variableNames (e : Equal) : Std.HashSet Name :=
-  .ofList (e.left.map fun (.var _ name) => name)
-
-def findRelatedEquals (names : Std.HashSet Name) (es : List Equal) : List Equal :=
-  Id.run do
-    let mut related : List Equal := []
-    let mut unrelated : List Equal := []
-    let mut newNames : Std.HashSet Name := ∅
-    for e in es do
-      let variableNames := e.variableNames
-      if (names ∩ variableNames).isEmpty
-      then unrelated := e :: unrelated
-      else newNames := newNames ∪ (variableNames.diff names)
-           related := e :: related
-    if _ : unrelated.length < es.length
-    then if ¬newNames.isEmpty
-         then return related ++ findRelatedEquals newNames unrelated
-    return related
- termination_by es.length
-
-def extractNameArray (initial : Array Name) (es : List Equal) : Array Name :=
-  Id.run do
-    let mut seen : Std.HashSet Name := .ofArray initial
-    let mut index := initial
-    for ⟨vars, _⟩ in es do
-      for .var _ name in vars do
-        if seen.contains name then continue
-        seen := seen.insert name
-        index := index.push name
-    return index
+def extractNameArray (es : List Equal) : Array Name :=
+  let names := Std.HashSet.ofList (es.flatMap (fun e => e.left.map (fun x => x.name)))
+  names.toArray
 
 abbrev PivotTableRow (n : Nat) := (Vector Int n) × Coord
 
@@ -294,12 +178,6 @@ instance : HMul (PivotTableRow n) Int (PivotTableRow n) where
   hMul := fun (a : PivotTableRow n) (i : Int) =>
     let row := a.fst.map (· * i)
     let coord := a.snd * i
-    ⟨row, coord⟩
-
-instance : HDiv (PivotTableRow n) Int (PivotTableRow n) where
-  hDiv := fun (a : PivotTableRow n) (i : Int) =>
-    let row := a.fst.map (· / i)
-    let coord := a.snd / i
     ⟨row, coord⟩
 
 def PivotTableRow.toString {n : Nat} (p : PivotTableRow n) : String :=
@@ -341,7 +219,7 @@ def sortByLeadingZeroesAsc (t : PivotTable n m) : PivotTable n m :=
 
 def rowEchelon (t : PivotTable n m) : PivotTable n m :=
   Id.run do
-    let mut table := sortByLeadingZeroesAsc t
+    let mut table := t
     if h : m = 0 || n = 0 then return table else
     let mut h : Fin m := ⟨0, by grind⟩
     let mut k : Fin n := ⟨0, by grind⟩
@@ -365,24 +243,13 @@ def rowEchelon (t : PivotTable n m) : PivotTable n m :=
       for i in h<...* do
         let ref := table[i].fst[k]
         if ref = 0 then continue
-        if ref.natAbs >= target.natAbs
-        then let f := ref / target
-             let newRow : PivotTableRow n := ⟨
-               (table[i].fst.zip table[h].fst).map fun ⟨a, b⟩ => a - (b * f),
-               table[i].snd - (table[h].snd * f)
-             ⟩
-             table := table.set i newRow
-        else let f := target / ref
-             let newRow : PivotTableRow n := ⟨
-               (table[i].fst.zip table[h].fst).map fun ⟨a, b⟩ => (a * f) - b,
-               (table[i].snd * f) - table[h].snd
-             ⟩
-             table := table.set i newRow
+        let newRow : PivotTableRow n := (table[i] * target) - (table[h] * ref)
+        table := table.set i newRow
 
       -- increate pivot row and column
       if kh : k.toNat + 1 < n then k := ⟨k.toNat + 1, kh⟩ else break
       if hh : h.toNat + 1 < m then h := ⟨h.toNat + 1, hh⟩ else break
-    return sortByLeadingZeroesAsc table
+    return table
 
 def backSubstitution (t : PivotTable n m) : PivotTable n m :=
   Id.run do
@@ -398,19 +265,8 @@ def backSubstitution (t : PivotTable n m) : PivotTable n m :=
                 for i in h<...* do
                   let ref := table[i].fst[j]
                   if ref = 0 then continue
-                  if ref.natAbs >= target.natAbs
-                  then let f := ref / target
-                       let newRow : PivotTableRow n := ⟨
-                         (table[i].fst.zip table[h].fst).map fun ⟨a, b⟩ => a - (b * f),
-                         table[i].snd - (table[h].snd * f)
-                       ⟩
-                       table := table.set i newRow
-                  else let f := target / ref
-                       let newRow : PivotTableRow n := ⟨
-                         (table[i].fst.zip table[h].fst).map fun ⟨a, b⟩ => (a * f) - b,
-                         (table[i].snd * f) - table[h].snd
-                       ⟩
-                       table := table.set i newRow
+                  let newRow : PivotTableRow n := (table[i] * target) - (table[h] * ref)
+                  table := table.set i newRow
 
       -- increate pivot row
       if hh : h.toNat + 1 < m then h := ⟨h.toNat + 1, hh⟩ else break
@@ -419,24 +275,20 @@ def backSubstitution (t : PivotTable n m) : PivotTable n m :=
 def solve (instructions : Program) : Option Coord :=
   --let ⟨values, program⟩ := eval ∅ instructions
 do
-  --let program := instructions
-  let program := parseInstructions sample
+  let program := instructions
+  --let program := parseInstructions sample
   let equalities := program.map (fun i => Instruction.toEqual i)
-  let names := (extractNameArray #[] equalities).toVector
-  dbg_trace names.toArray
+  let names := (extractNameArray equalities).toVector
   let table := equationsToPivotTable names equalities.toArray.toVector
   let p1 := rowEchelon table
   let p2 := backSubstitution p1
-  dbg_trace p2
   if p2.size > 0
-  then let xrow ← p2[7]?
-       let xfact ← xrow.fst[8]?
-       return xrow.snd / xfact
+  then let xidx ← names.findFinIdx? (· = "X")
+       let xrow ← p2.findFinIdx? (fun row => row.fst[xidx] != 0)
+       let xfact := p2[xrow].fst[xidx]
+       let coord := p2[xrow].snd
+       return ⟨coord.x / xfact, coord.y / xfact⟩
   else none
-
-  dbg_trace p2
-  some ⟨0,0⟩
-  --values.get? "X"
 
 def main : IO Unit := do
   let input <- IO.FS.readFile "../inputs/day7.txt"
@@ -444,5 +296,3 @@ def main : IO Unit := do
   if let some solution := solve instructions
   then println! s!"Day 07 - Part 2: {solution.x},{solution.y}"
   else println! "Failed to find X"
-
-#eval main

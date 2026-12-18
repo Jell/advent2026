@@ -1,0 +1,709 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.2//EN" "http://www.w3.org/Graphics/SVG/1.2/DTD/svg12.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="full" xml:space="preserve" width="600" height="6960">
+<desc>Source file</desc>
+<defs><style type="text/css">
+<![CDATA[
+rect { fill:#ffffff; } 
+g { font-size: 10pt; font-family: Courier New; white-space: pre; }
+]]>
+</style></defs><g>
+<rect x="0" y="0" width="100%" height="100%"/>
+<text x="10" y="20"></text>
+<text x="10" y="20"><tspan style="font-weight:bold;fill:#7f7f7f;">diff&#160;--git&#160;a/day_07_part_1.lean&#160;b/day_07_part_2.lean</tspan>
+</text>
+<text x="10" y="40"><tspan style="font-weight:bold;fill:#7f7f7f;">index&#160;2513d64..a2fe4e5&#160;100644</tspan>
+</text>
+<text x="10" y="60"><tspan style="font-weight:bold;fill:#7f7f7f;">---&#160;a/day_07_part_1.lean</tspan>
+</text>
+<text x="10" y="80"><tspan style="font-weight:bold;fill:#7f7f7f;">+++&#160;b/day_07_part_2.lean</tspan>
+</text>
+<text x="10" y="100"><tspan style="fill:#00cdcd;">@@&#160;-15,69&#160;+15,58&#160;@@</tspan>&#160;structure&#160;Coord&#160;:&#160;Type&#160;where
+</text>
+<text x="10" y="120">&#160;&#160;y&#160;:&#160;Int
+</text>
+<text x="10" y="140">deriving&#160;BEq,&#160;Hashable,&#160;Repr
+</text>
+<text x="10" y="160">
+</text>
+<text x="10" y="180"><tspan style="fill:#00cd00;">def&#160;Coord.toString&#160;:&#160;Coord&#160;→&#160;String&#160;:=&#160;fun&#160;coord&#160;=&gt;&#160;s!&quot;⟨{coord.x},{coord.y}⟩&quot;</tspan>
+</text>
+<text x="10" y="200">
+</text>
+<text x="10" y="220">instance&#160;:&#160;ToString&#160;Coord&#160;where
+</text>
+<text x="10" y="240">&#160;&#160;toString&#160;:=&#160;<tspan style="fill:#cd0000;">fun&#160;coord&#160;=&gt;&#160;s!&quot;⟨{coord.x},{coord.y}⟩&quot;</tspan><tspan style="fill:#00cd00;">Coord.toString</tspan>
+</text>
+<text x="10" y="260">
+</text>
+<text x="10" y="280">def&#160;Coord.add&#160;(a&#160;b&#160;:&#160;Coord)&#160;:&#160;Coord&#160;:=
+</text>
+<text x="10" y="300">&#160;&#160;⟨a.x&#160;+&#160;b.x,&#160;a.y&#160;+&#160;b.y⟩
+</text>
+<text x="10" y="320">
+</text>
+<text x="10" y="340"><tspan style="fill:#00cd00;">def&#160;Coord.sub&#160;(a&#160;b&#160;:&#160;Coord)&#160;:&#160;Coord&#160;:=</tspan>
+</text>
+<text x="10" y="360"><tspan style="fill:#00cd00;">&#160;&#160;⟨a.x&#160;-&#160;b.x,&#160;a.y&#160;-&#160;b.y⟩</tspan>
+</text>
+<text x="10" y="380">
+</text>
+<text x="10" y="400">
+</text>
+<text x="10" y="420">instance&#160;:&#160;Add&#160;Coord&#160;where
+</text>
+<text x="10" y="440">&#160;&#160;add&#160;:=&#160;Coord.add
+</text>
+<text x="10" y="460">
+</text>
+<text x="10" y="480"><tspan style="fill:#cd0000;">abbrev&#160;Name</tspan><tspan style="fill:#00cd00;">instance&#160;:&#160;Sub&#160;Coord&#160;where</tspan>
+</text>
+<text x="10" y="500"><tspan style="fill:#00cd00;">&#160;&#160;sub</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">String</tspan><tspan style="fill:#00cd00;">Coord.sub</tspan>
+</text>
+<text x="10" y="520">
+</text>
+<text x="10" y="540"><tspan style="fill:#cd0000;">inductive&#160;Instruction</tspan><tspan style="fill:#00cd00;">instance</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">Type&#160;where</tspan>
+</text>
+<text x="10" y="560"><tspan style="fill:#cd0000;">&#160;&#160;|&#160;isAt&#160;:&#160;Name&#160;→&#160;Coord&#160;→&#160;Instruction</tspan>
+</text>
+<text x="10" y="580"><tspan style="fill:#cd0000;">&#160;&#160;|&#160;isDistFrom&#160;:&#160;Name&#160;→</tspan><tspan style="fill:#00cd00;">Neg</tspan>&#160;Coord&#160;<tspan style="fill:#cd0000;">→&#160;(Name&#160;⊕&#160;Instruction)&#160;→&#160;Instruction</tspan>
+</text>
+<text x="10" y="600"><tspan style="fill:#cd0000;">&#160;&#160;|&#160;isBetween&#160;:&#160;Name&#160;→&#160;(Name&#160;⊕&#160;Instruction)&#160;→&#160;(Name&#160;⊕&#160;Instruction)&#160;→&#160;Instruction</tspan>
+</text>
+<text x="10" y="620"><tspan style="fill:#cd0000;">deriving&#160;BEq,&#160;Repr</tspan><tspan style="fill:#00cd00;">where</tspan>
+</text>
+<text x="10" y="640"><tspan style="fill:#00cd00;">&#160;&#160;neg&#160;:=&#160;fun&#160;c&#160;=&gt;&#160;⟨-c.x,&#160;-c.y⟩</tspan>
+</text>
+<text x="10" y="660">
+</text>
+<text x="10" y="680"><tspan style="fill:#cd0000;">def&#160;Instruction.depth</tspan><tspan style="fill:#00cd00;">instance</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">Instruction&#160;→</tspan><tspan style="fill:#00cd00;">HMul&#160;Coord</tspan>&#160;Nat&#160;<tspan style="fill:#cd0000;">|&#160;.isAt&#160;_&#160;_&#160;=&gt;&#160;1</tspan>
+</text>
+<text x="10" y="700"><tspan style="fill:#cd0000;">&#160;|&#160;.isDistFrom&#160;_&#160;_&#160;(.inl&#160;_)&#160;=&gt;&#160;1</tspan>
+</text>
+<text x="10" y="720"><tspan style="fill:#cd0000;">&#160;|&#160;.isDistFrom&#160;_&#160;_&#160;(.inr&#160;dest)&#160;=&gt;&#160;Instruction.depth&#160;dest&#160;+&#160;1</tspan>
+</text>
+<text x="10" y="740"><tspan style="fill:#cd0000;">&#160;|&#160;.isBetween&#160;_&#160;(.inr&#160;a)&#160;(.inr&#160;b)&#160;=&gt;&#160;(max&#160;(Instruction.depth&#160;a)&#160;(Instruction.depth&#160;b))&#160;+&#160;1</tspan>
+</text>
+<text x="10" y="760"><tspan style="fill:#cd0000;">&#160;|&#160;.isBetween&#160;_&#160;(.inr&#160;a)&#160;(.inl&#160;_)&#160;=&gt;&#160;Instruction.depth&#160;a&#160;+&#160;1</tspan>
+</text>
+<text x="10" y="780"><tspan style="fill:#cd0000;">&#160;|&#160;.isBetween&#160;_&#160;(.inl&#160;_)&#160;(.inr&#160;b)&#160;=&gt;&#160;Instruction.depth&#160;b&#160;+&#160;1</tspan>
+</text>
+<text x="10" y="800"><tspan style="fill:#cd0000;">&#160;|&#160;.isBetween&#160;_&#160;(.inl&#160;_)&#160;(.inl&#160;_)</tspan><tspan style="fill:#00cd00;">Coord&#160;where</tspan>
+</text>
+<text x="10" y="820"><tspan style="fill:#00cd00;">&#160;&#160;hMul&#160;:=&#160;fun&#160;(c&#160;:&#160;Coord)&#160;(n&#160;:&#160;Nat)</tspan>&#160;=&gt;&#160;<tspan style="fill:#cd0000;">1</tspan><tspan style="fill:#00cd00;">⟨c.x&#160;*&#160;n,&#160;c.y&#160;*&#160;n⟩</tspan>
+</text>
+<text x="10" y="840">
+</text>
+<text x="10" y="860"><tspan style="fill:#cd0000;">theorem&#160;instruction_depth_is_dist_from_dest_gt_dest_depth</tspan><tspan style="fill:#00cd00;">instance</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">∀&#160;(s&#160;:&#160;String)</tspan><tspan style="fill:#00cd00;">HMul&#160;Coord&#160;Int&#160;Coord&#160;where</tspan>
+</text>
+<text x="10" y="880"><tspan style="fill:#00cd00;">&#160;&#160;hMul&#160;:=&#160;fun</tspan>&#160;(c&#160;:&#160;Coord)&#160;<tspan style="fill:#cd0000;">(i</tspan><tspan style="fill:#00cd00;">(n</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">Instruction),&#160;(Instruction.isDistFrom&#160;s&#160;c&#160;(Sum.inr&#160;i)).depth&#160;&gt;&#160;i.depth&#160;:=&#160;by</tspan>
+</text>
+<text x="10" y="900"><tspan style="fill:#cd0000;">&#160;&#160;&#160;intro&#160;s&#160;c&#160;i</tspan>
+</text>
+<text x="10" y="920"><tspan style="fill:#cd0000;">&#160;&#160;&#160;fun_induction&#160;Instruction.depth</tspan>
+</text>
+<text x="10" y="940"><tspan style="fill:#cd0000;">&#160;&#160;&#160;case&#160;case1&#160;_&#160;_&#160;=&gt;&#160;exact&#160;Nat.one_lt_succ_succ&#160;0</tspan>
+</text>
+<text x="10" y="960"><tspan style="fill:#cd0000;">&#160;&#160;&#160;case&#160;case2&#160;_&#160;_&#160;_&#160;=&gt;&#160;exact&#160;Nat.one_lt_succ_succ&#160;0</tspan>
+</text>
+<text x="10" y="980"><tspan style="fill:#cd0000;">&#160;&#160;&#160;case&#160;case3&#160;_&#160;_&#160;_&#160;ih&#160;=&gt;&#160;exact&#160;Nat.add_lt_of_lt_sub&#160;ih</tspan>
+</text>
+<text x="10" y="1000"><tspan style="fill:#cd0000;">&#160;&#160;&#160;case&#160;case4&#160;_&#160;a&#160;b&#160;_&#160;_&#160;=&gt;&#160;exact&#160;Nat.lt_add_one&#160;(max&#160;a.depth&#160;b.depth&#160;+&#160;1)</tspan>
+</text>
+<text x="10" y="1020"><tspan style="fill:#cd0000;">&#160;&#160;&#160;case&#160;case5&#160;_&#160;a&#160;_&#160;ih&#160;=&gt;&#160;exact&#160;Nat.add_lt_of_lt_sub&#160;ih</tspan>
+</text>
+<text x="10" y="1040"><tspan style="fill:#cd0000;">&#160;&#160;&#160;case&#160;case6&#160;_&#160;_&#160;b&#160;ih&#160;=&gt;&#160;exact&#160;Nat.add_lt_of_lt_sub&#160;ih</tspan>
+</text>
+<text x="10" y="1060"><tspan style="fill:#cd0000;">&#160;&#160;&#160;case&#160;case7&#160;_&#160;_&#160;_</tspan><tspan style="fill:#00cd00;">Int)</tspan>&#160;=&gt;&#160;<tspan style="fill:#cd0000;">exact&#160;Nat.one_lt_succ_succ&#160;0</tspan><tspan style="fill:#00cd00;">⟨c.x&#160;*&#160;n,&#160;c.y&#160;*&#160;n⟩</tspan>
+</text>
+<text x="10" y="1080">
+</text>
+<text x="10" y="1100"><tspan style="fill:#cd0000;">theorem&#160;instruction_depth_is_between_a_dest_b_dest_from_gt_a_depth&#160;:</tspan>
+</text>
+<text x="10" y="1120"><tspan style="fill:#cd0000;">&#160;&#160;∀&#160;(s&#160;:&#160;Name)&#160;(a&#160;b&#160;:&#160;Instruction),&#160;(Instruction.isBetween&#160;s&#160;(Sum.inr&#160;a)&#160;(Sum.inr&#160;b)).depth&#160;&gt;&#160;a.depth</tspan><tspan style="fill:#00cd00;">abbrev&#160;Name</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">by</tspan>
+</text>
+<text x="10" y="1140"><tspan style="fill:#cd0000;">&#160;&#160;intro&#160;s&#160;a&#160;b</tspan>
+</text>
+<text x="10" y="1160"><tspan style="fill:#cd0000;">&#160;&#160;have&#160;:&#160;∀&#160;(a&#160;b&#160;:&#160;Nat),&#160;a&#160;≤&#160;Max.max&#160;a&#160;b&#160;:=&#160;by&#160;exact&#160;fun&#160;a&#160;b&#160;=&gt;&#160;Nat.le_max_left&#160;a&#160;b</tspan>
+</text>
+<text x="10" y="1180"><tspan style="fill:#cd0000;">&#160;&#160;rw&#160;[Instruction.depth]</tspan>
+</text>
+<text x="10" y="1200"><tspan style="fill:#cd0000;">&#160;&#160;exact&#160;Nat.lt_succ_of_le&#160;(this&#160;a.depth&#160;b.depth)</tspan><tspan style="fill:#00cd00;">String</tspan>
+</text>
+<text x="10" y="1220">
+</text>
+<text x="10" y="1240"><tspan style="fill:#cd0000;">theorem&#160;instruction_depth_is_between_a_dest_b_name_from_gt_a_depth</tspan><tspan style="fill:#00cd00;">inductive&#160;Instruction</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">∀&#160;(s&#160;b:&#160;Name)&#160;(a:&#160;Instruction),&#160;(Instruction.isBetween&#160;s&#160;(Sum.inr&#160;a)&#160;(Sum.inl&#160;b)).depth&#160;&gt;&#160;a.depth&#160;:=&#160;by</tspan>
+</text>
+<text x="10" y="1260"><tspan style="fill:#cd0000;">&#160;&#160;intro&#160;s&#160;a&#160;b</tspan>
+</text>
+<text x="10" y="1280"><tspan style="fill:#cd0000;">&#160;&#160;rw&#160;[Instruction.depth]</tspan>
+</text>
+<text x="10" y="1300"><tspan style="fill:#cd0000;">&#160;&#160;exact&#160;Nat.lt_add_one&#160;b.depth</tspan><tspan style="fill:#00cd00;">Type&#160;where</tspan>
+</text>
+<text x="10" y="1320"><tspan style="fill:#00cd00;">&#160;&#160;|&#160;isAt&#160;:&#160;Name&#160;→&#160;Coord&#160;→&#160;Instruction</tspan>
+</text>
+<text x="10" y="1340"><tspan style="fill:#00cd00;">&#160;&#160;|&#160;isDistFrom&#160;:&#160;(Name&#160;⊕&#160;Coord)&#160;→&#160;Coord&#160;→&#160;(Name&#160;⊕&#160;Coord)&#160;→&#160;Instruction</tspan>
+</text>
+<text x="10" y="1360"><tspan style="fill:#00cd00;">&#160;&#160;|&#160;isBetween&#160;:&#160;(Name&#160;⊕&#160;Coord)&#160;→&#160;(Name&#160;⊕&#160;Coord)&#160;→&#160;(Name&#160;⊕&#160;Coord)&#160;→&#160;Instruction</tspan>
+</text>
+<text x="10" y="1380"><tspan style="fill:#00cd00;">deriving&#160;BEq,&#160;Repr</tspan>
+</text>
+<text x="10" y="1400">
+</text>
+<text x="10" y="1420"><tspan style="fill:#cd0000;">theorem&#160;instruction_depth_is_between_a_dest_b_dest_from_gt_b_depth</tspan><tspan style="fill:#00cd00;">def&#160;Instruction.toString</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">∀&#160;(s&#160;:&#160;Name)&#160;(a&#160;b:&#160;Instruction),&#160;(Instruction.isBetween&#160;s&#160;(Sum.inr&#160;a)&#160;(Sum.inr&#160;b)).depth&#160;&gt;&#160;b.depth&#160;:=&#160;by</tspan>
+</text>
+<text x="10" y="1440"><tspan style="fill:#cd0000;">&#160;&#160;intro&#160;s&#160;a&#160;b</tspan>
+</text>
+<text x="10" y="1460"><tspan style="fill:#cd0000;">&#160;&#160;have&#160;:&#160;∀&#160;(a&#160;b&#160;:&#160;Nat),&#160;b&#160;≤&#160;Max.max&#160;a&#160;b&#160;:=&#160;by&#160;exact&#160;fun&#160;a&#160;b&#160;=&gt;&#160;Nat.le_max_right&#160;a&#160;b</tspan>
+</text>
+<text x="10" y="1480"><tspan style="fill:#cd0000;">&#160;&#160;rw&#160;[Instruction.depth]</tspan>
+</text>
+<text x="10" y="1500"><tspan style="fill:#cd0000;">&#160;&#160;exact&#160;Nat.lt_succ_of_le&#160;(this&#160;a.depth&#160;b.depth)</tspan><tspan style="fill:#00cd00;">Instruction&#160;→&#160;String</tspan>
+</text>
+<text x="10" y="1520"><tspan style="fill:#00cd00;">&#160;|&#160;.isAt&#160;name&#160;coord&#160;=&gt;&#160;s!&quot;{name}&#160;is&#160;at&#160;{coord}&quot;</tspan>
+</text>
+<text x="10" y="1540"><tspan style="fill:#00cd00;">&#160;|&#160;.isDistFrom&#160;(.inl&#160;src)&#160;diff&#160;(.inl&#160;dest)&#160;=&gt;&#160;s!&quot;{src}&#160;is&#160;{diff}&#160;from&#160;{dest}&quot;</tspan>
+</text>
+<text x="10" y="1560"><tspan style="fill:#00cd00;">&#160;|&#160;.isDistFrom&#160;(.inl&#160;src)&#160;diff&#160;(.inr&#160;dest)&#160;=&gt;&#160;s!&quot;{src}&#160;is&#160;{diff}&#160;from&#160;{dest}&quot;</tspan>
+</text>
+<text x="10" y="1580"><tspan style="fill:#00cd00;">&#160;|&#160;.isDistFrom&#160;(.inr&#160;src)&#160;diff&#160;(.inl&#160;dest)&#160;=&gt;&#160;s!&quot;{src}&#160;is&#160;{diff}&#160;from&#160;{dest}&quot;</tspan>
+</text>
+<text x="10" y="1600"><tspan style="fill:#00cd00;">&#160;|&#160;.isDistFrom&#160;(.inr&#160;src)&#160;diff&#160;(.inr&#160;dest)&#160;=&gt;&#160;s!&quot;{src}&#160;is&#160;{diff}&#160;from&#160;{dest}&quot;</tspan>
+</text>
+<text x="10" y="1620"><tspan style="fill:#00cd00;">&#160;|&#160;.isBetween&#160;(.inl&#160;c)&#160;(.inl&#160;a)&#160;(.inl&#160;b)&#160;=&gt;&#160;s!&quot;{c}&#160;is&#160;between&#160;{a}&#160;and&#160;{b}&quot;</tspan>
+</text>
+<text x="10" y="1640"><tspan style="fill:#00cd00;">&#160;|&#160;.isBetween&#160;(.inr&#160;c)&#160;(.inl&#160;a)&#160;(.inl&#160;b)&#160;=&gt;&#160;s!&quot;{c}&#160;is&#160;between&#160;{a}&#160;and&#160;{b}&quot;</tspan>
+</text>
+<text x="10" y="1660"><tspan style="fill:#00cd00;">&#160;|&#160;.isBetween&#160;(.inl&#160;c)&#160;(.inr&#160;a)&#160;(.inl&#160;b)&#160;=&gt;&#160;s!&quot;{c}&#160;is&#160;between&#160;{a}&#160;and&#160;{b}&quot;</tspan>
+</text>
+<text x="10" y="1680"><tspan style="fill:#00cd00;">&#160;|&#160;.isBetween&#160;(.inr&#160;c)&#160;(.inr&#160;a)&#160;(.inl&#160;b)&#160;=&gt;&#160;s!&quot;{c}&#160;is&#160;between&#160;{a}&#160;and&#160;{b}&quot;</tspan>
+</text>
+<text x="10" y="1700"><tspan style="fill:#00cd00;">&#160;|&#160;.isBetween&#160;(.inl&#160;c)&#160;(.inl&#160;a)&#160;(.inr&#160;b)&#160;=&gt;&#160;s!&quot;{c}&#160;is&#160;between&#160;{a}&#160;and&#160;{b}&quot;</tspan>
+</text>
+<text x="10" y="1720"><tspan style="fill:#00cd00;">&#160;|&#160;.isBetween&#160;(.inr&#160;c)&#160;(.inl&#160;a)&#160;(.inr&#160;b)&#160;=&gt;&#160;s!&quot;{c}&#160;is&#160;between&#160;{a}&#160;and&#160;{b}&quot;</tspan>
+</text>
+<text x="10" y="1740"><tspan style="fill:#00cd00;">&#160;|&#160;.isBetween&#160;(.inl&#160;c)&#160;(.inr&#160;a)&#160;(.inr&#160;b)&#160;=&gt;&#160;s!&quot;{c}&#160;is&#160;between&#160;{a}&#160;and&#160;{b}&quot;</tspan>
+</text>
+<text x="10" y="1760"><tspan style="fill:#00cd00;">&#160;|&#160;.isBetween&#160;(.inr&#160;c)&#160;(.inr&#160;a)&#160;(.inr&#160;b)&#160;=&gt;&#160;s!&quot;{c}&#160;is&#160;between&#160;{a}&#160;and&#160;{b}&quot;</tspan>
+</text>
+<text x="10" y="1780">
+</text>
+<text x="10" y="1800"><tspan style="fill:#cd0000;">theorem&#160;instruction_depth_is_between_a_name_b_dest_from_gt_b_depth</tspan><tspan style="fill:#00cd00;">instance</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">∀&#160;(s&#160;a:&#160;Name)&#160;(b:&#160;Instruction),&#160;(Instruction.isBetween&#160;s&#160;(Sum.inl&#160;a)&#160;(Sum.inr&#160;b)).depth&#160;&gt;&#160;b.depth</tspan><tspan style="fill:#00cd00;">ToString&#160;Instruction&#160;where</tspan>
+</text>
+<text x="10" y="1820"><tspan style="fill:#00cd00;">&#160;&#160;toString</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">by</tspan>
+</text>
+<text x="10" y="1840"><tspan style="fill:#cd0000;">&#160;&#160;intro&#160;s&#160;a&#160;b</tspan>
+</text>
+<text x="10" y="1860"><tspan style="fill:#cd0000;">&#160;&#160;rw&#160;[Instruction.depth]</tspan>
+</text>
+<text x="10" y="1880"><tspan style="fill:#cd0000;">&#160;&#160;exact&#160;Nat.lt_add_one&#160;b.depth</tspan><tspan style="fill:#00cd00;">Instruction.toString</tspan>
+</text>
+<text x="10" y="1900">
+</text>
+<text x="10" y="1920">def&#160;parseInstruction?&#160;(s&#160;:&#160;String)&#160;:&#160;Option&#160;Instruction&#160;:=
+</text>
+<text x="10" y="1940">&#160;&#160;do
+</text>
+<text x="10" y="1960"><tspan style="fill:#00cdcd;">@@&#160;-91,7&#160;+80,7&#160;@@</tspan>&#160;def&#160;parseInstruction?&#160;(s&#160;:&#160;String)&#160;:&#160;Option&#160;Instruction&#160;:=
+</text>
+<text x="10" y="1980">&#160;&#160;&#160;&#160;if&#160;s.contains&#160;&quot;&#160;is&#160;between&#160;&quot;
+</text>
+<text x="10" y="2000">&#160;&#160;&#160;&#160;then&#160;let&#160;name&#160;::&#160;bounds&#160;::&#160;[]&#160;:=&#160;&#160;s.splitOn&#160;&quot;&#160;is&#160;between&#160;&quot;&#160;|&#160;.none
+</text>
+<text x="10" y="2020">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;a&#160;::&#160;b&#160;::&#160;[]&#160;:=&#160;bounds.splitOn&#160;&quot;&#160;and&#160;&quot;&#160;|&#160;.none
+</text>
+<text x="10" y="2040">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return&#160;.isBetween&#160;<tspan style="fill:#cd0000;">name</tspan><tspan style="fill:#00cd00;">(.inl&#160;name)</tspan>&#160;(.inl&#160;a)&#160;(.inl&#160;b)
+</text>
+<text x="10" y="2060">
+</text>
+<text x="10" y="2080">&#160;&#160;&#160;&#160;if&#160;s.contains&#160;&quot;&#160;from&#160;&quot;
+</text>
+<text x="10" y="2100">&#160;&#160;&#160;&#160;then&#160;let&#160;spec&#160;::&#160;dest&#160;::&#160;[]&#160;:=&#160;&#160;s.splitOn&#160;&quot;&#160;from&#160;&quot;&#160;|&#160;.none
+</text>
+<text x="10" y="2120"><tspan style="fill:#00cdcd;">@@&#160;-99,7&#160;+88,7&#160;@@</tspan>&#160;def&#160;parseInstruction?&#160;(s&#160;:&#160;String)&#160;:&#160;Option&#160;Instruction&#160;:=
+</text>
+<text x="10" y="2140">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;dx&#160;::&#160;dy&#160;::&#160;[]&#160;:=&#160;diff.splitOn&#160;&quot;,&quot;&#160;|&#160;.none
+</text>
+<text x="10" y="2160">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;some&#160;x&#160;:=&#160;if&#160;dx.contains&#160;&quot;+&quot;&#160;then&#160;(dx.drop&#160;1).toInt?&#160;else&#160;dx.toInt?&#160;|&#160;.none
+</text>
+<text x="10" y="2180">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;some&#160;y&#160;:=&#160;if&#160;dy.contains&#160;&quot;+&quot;&#160;then&#160;(dy.drop&#160;1).toInt?&#160;else&#160;dy.toInt?&#160;|&#160;.none
+</text>
+<text x="10" y="2200">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return&#160;.isDistFrom&#160;<tspan style="fill:#cd0000;">name</tspan><tspan style="fill:#00cd00;">(.inl&#160;name)</tspan>&#160;⟨x,y⟩&#160;(.inl&#160;dest)
+</text>
+<text x="10" y="2220">
+</text>
+<text x="10" y="2240">&#160;&#160;&#160;&#160;else&#160;none
+</text>
+<text x="10" y="2260">
+</text>
+<text x="10" y="2280"><tspan style="fill:#00cdcd;">@@&#160;-108,80&#160;+97,202&#160;@@</tspan>&#160;def&#160;parseInstructions&#160;(s&#160;:&#160;String)&#160;:&#160;List&#160;Instruction&#160;:=
+</text>
+<text x="10" y="2300">
+</text>
+<text x="10" y="2320">abbrev&#160;Program&#160;:=&#160;List&#160;Instruction
+</text>
+<text x="10" y="2340">
+</text>
+<text x="10" y="2360"><tspan style="fill:#00cd00;">instance&#160;:&#160;ToString&#160;Program&#160;where</tspan>
+</text>
+<text x="10" y="2380"><tspan style="fill:#00cd00;">&#160;&#160;toString&#160;:=&#160;fun&#160;program&#160;=&gt;&#160;String.intercalate&#160;&quot;\n&quot;&#160;(program.map&#160;(·.toString))</tspan>
+</text>
+<text x="10" y="2400">
+</text>
+<text x="10" y="2420"><tspan style="fill:#00cd00;">inductive&#160;Operand&#160;:&#160;Type&#160;where</tspan>
+</text>
+<text x="10" y="2440"><tspan style="fill:#00cd00;">&#160;&#160;|&#160;var&#160;:&#160;Int&#160;→&#160;Name&#160;→&#160;Operand</tspan>
+</text>
+<text x="10" y="2460"><tspan style="fill:#00cd00;">deriving&#160;Repr,&#160;BEq,&#160;Hashable</tspan>
+</text>
+<text x="10" y="2480">
+</text>
+<text x="10" y="2500"><tspan style="fill:#00cd00;">def&#160;Operand.name&#160;:&#160;Operand&#160;→&#160;Name</tspan>
+</text>
+<text x="10" y="2520"><tspan style="fill:#00cd00;">&#160;|&#160;.var&#160;_&#160;name&#160;=&gt;&#160;name</tspan>
+</text>
+<text x="10" y="2540">
+</text>
+<text x="10" y="2560">def&#160;<tspan style="fill:#cd0000;">substitute&#160;(varName</tspan><tspan style="fill:#00cd00;">Operand.toString&#160;:&#160;Operand&#160;→&#160;String</tspan>
+</text>
+<text x="10" y="2580"><tspan style="fill:#00cd00;">&#160;&#160;|&#160;.var&#160;factor&#160;name&#160;=&gt;&#160;s!&quot;({factor}&#160;*&#160;{name})&quot;</tspan>
+</text>
+<text x="10" y="2600">
+</text>
+<text x="10" y="2620"><tspan style="fill:#00cd00;">instance&#160;:&#160;ToString&#160;Operand&#160;where</tspan>
+</text>
+<text x="10" y="2640"><tspan style="fill:#00cd00;">&#160;&#160;toString&#160;:=&#160;Operand.toString</tspan>
+</text>
+<text x="10" y="2660">
+</text>
+<text x="10" y="2680"><tspan style="fill:#00cd00;">structure&#160;Equal&#160;:&#160;Type&#160;where</tspan>
+</text>
+<text x="10" y="2700"><tspan style="fill:#00cd00;">&#160;&#160;left</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">Name)&#160;(varCoord</tspan><tspan style="fill:#00cd00;">List&#160;Operand</tspan>
+</text>
+<text x="10" y="2720"><tspan style="fill:#00cd00;">&#160;&#160;right</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">Coord)&#160;(instruction</tspan><tspan style="fill:#00cd00;">Coord</tspan>
+</text>
+<text x="10" y="2740"><tspan style="fill:#00cd00;">deriving&#160;Repr,&#160;BEq,&#160;Hashable</tspan>
+</text>
+<text x="10" y="2760">
+</text>
+<text x="10" y="2780"><tspan style="fill:#00cd00;">instance&#160;:&#160;ToString&#160;Equal&#160;where</tspan>
+</text>
+<text x="10" y="2800"><tspan style="fill:#00cd00;">&#160;&#160;toString&#160;:=&#160;fun&#160;⟨left,right⟩&#160;=&gt;&#160;String.intercalate&#160;&quot;&#160;+&#160;&quot;&#160;(left.map&#160;(Operand.toString&#160;·))&#160;++&#160;&quot;&#160;=&#160;&quot;&#160;++&#160;right.toString</tspan>
+</text>
+<text x="10" y="2820">
+</text>
+<text x="10" y="2840"><tspan style="fill:#00cd00;">def&#160;Instruction.toEqual&#160;(i</tspan>&#160;:&#160;Instruction)&#160;:&#160;<tspan style="fill:#cd0000;">Instruction</tspan><tspan style="fill:#00cd00;">Equal</tspan>&#160;:=
+</text>
+<text x="10" y="2860">&#160;&#160;match&#160;<tspan style="fill:#cd0000;">instruction</tspan><tspan style="fill:#00cd00;">i</tspan>&#160;with
+</text>
+<text x="10" y="2880">&#160;&#160;|&#160;.isAt&#160;<tspan style="fill:#cd0000;">_&#160;_</tspan><tspan style="fill:#00cd00;">name&#160;coord</tspan>&#160;=&gt;&#160;<tspan style="fill:#cd0000;">instruction</tspan><tspan style="fill:#00cd00;">⟨[.var&#160;1&#160;name],&#160;coord⟩</tspan>
+</text>
+<text x="10" y="2900">&#160;&#160;|&#160;.isDistFrom&#160;<tspan style="fill:#cd0000;">name</tspan><tspan style="fill:#00cd00;">src</tspan>&#160;diff&#160;dest&#160;=&gt;
+</text>
+<text x="10" y="2920">&#160;&#160;&#160;&#160;&#160;Id.run&#160;do
+</text>
+<text x="10" y="2940">&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;mut&#160;<tspan style="fill:#cd0000;">dest'</tspan><tspan style="fill:#00cd00;">left&#160;:&#160;List&#160;Operand</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">dest</tspan>
+</text>
+<text x="10" y="2960"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if</tspan><tspan style="fill:#00cd00;">[]</tspan>
+</text>
+<text x="10" y="2980">&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;<tspan style="fill:#cd0000;">.inr&#160;destInstruction&#160;:=&#160;dest</tspan>
+</text>
+<text x="10" y="3000"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;then&#160;have</tspan><tspan style="fill:#00cd00;">mut&#160;right</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">(Instruction.isDistFrom&#160;name&#160;diff&#160;(Sum.inr&#160;destInstruction)).depth&#160;&gt;&#160;destInstruction.depth</tspan><tspan style="fill:#00cd00;">Coord</tspan>&#160;:=<tspan style="fill:#cd0000;">by</tspan>
+</text>
+<text x="10" y="3020"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;exact&#160;instruction_depth_is_dist_from_dest_gt_dest_depth&#160;name</tspan>&#160;diff
+</text>
+<text x="10" y="3040">&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan style="fill:#cd0000;">destInstruction</tspan>
+</text>
+<text x="10" y="3060"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;dest'</tspan><tspan style="fill:#00cd00;">--&#160;dest</tspan>
+</text>
+<text x="10" y="3080"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;match&#160;src&#160;with</tspan>
+</text>
+<text x="10" y="3100"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;|&#160;.inl&#160;srcName&#160;=&gt;&#160;left</tspan>&#160;:=&#160;<tspan style="fill:#00cd00;">.var&#160;1&#160;srcName&#160;::&#160;left</tspan>
+</text>
+<text x="10" y="3120"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</tspan>&#160;.inr&#160;<tspan style="fill:#cd0000;">(substitute&#160;varName&#160;varCoord&#160;destInstruction)</tspan>
+</text>
+<text x="10" y="3140"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;let</tspan><tspan style="fill:#00cd00;">srcCoord&#160;=&gt;&#160;right&#160;:=&#160;&#160;right&#160;-&#160;srcCoord</tspan>
+</text>
+<text x="10" y="3160"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;--&#160;dest</tspan>
+</text>
+<text x="10" y="3180"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;match&#160;dest&#160;with</tspan>
+</text>
+<text x="10" y="3200"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</tspan>&#160;.inl&#160;destName&#160;<tspan style="fill:#00cd00;">=&gt;&#160;left</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">dest'</tspan>
+</text>
+<text x="10" y="3220"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;then&#160;if</tspan><tspan style="fill:#00cd00;">.var&#160;(-1)</tspan>&#160;destName&#160;<tspan style="fill:#cd0000;">=&#160;varName</tspan>
+</text>
+<text x="10" y="3240"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;then&#160;dest'&#160;:=&#160;.inr&#160;(.isAt&#160;varName&#160;varCoord)</tspan>
+</text>
+<text x="10" y="3260"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;match&#160;dest'&#160;with</tspan><tspan style="fill:#00cd00;">::&#160;left</tspan>
+</text>
+<text x="10" y="3280">&#160;&#160;&#160;&#160;&#160;&#160;&#160;|&#160;.inr&#160;<tspan style="fill:#cd0000;">(.isAt&#160;_&#160;coord)</tspan><tspan style="fill:#00cd00;">destCoord</tspan>&#160;=&gt;&#160;<tspan style="fill:#cd0000;">.isAt&#160;name&#160;(coord</tspan><tspan style="fill:#00cd00;">right&#160;:=&#160;&#160;right</tspan>&#160;+&#160;<tspan style="fill:#cd0000;">diff)</tspan>
+</text>
+<text x="10" y="3300"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|&#160;_&#160;=&gt;&#160;.isDistFrom&#160;name&#160;diff&#160;dest'</tspan><tspan style="fill:#00cd00;">destCoord&#160;+&#160;right</tspan>
+</text>
+<text x="10" y="3320"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;return&#160;⟨left,&#160;right⟩</tspan>
+</text>
+<text x="10" y="3340">
+</text>
+<text x="10" y="3360">&#160;&#160;|&#160;.isBetween&#160;<tspan style="fill:#cd0000;">name</tspan><tspan style="fill:#00cd00;">c</tspan>&#160;a&#160;b&#160;=&gt;
+</text>
+<text x="10" y="3380">&#160;&#160;&#160;&#160;&#160;Id.run&#160;do
+</text>
+<text x="10" y="3400">&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;mut&#160;<tspan style="fill:#cd0000;">newA</tspan><tspan style="fill:#00cd00;">left&#160;:&#160;List&#160;Operand</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">a</tspan><tspan style="fill:#00cd00;">[]</tspan>
+</text>
+<text x="10" y="3420">&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;mut&#160;<tspan style="fill:#cd0000;">newB&#160;:=&#160;b</tspan>
+</text>
+<text x="10" y="3440"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;--&#160;branch&#160;a</tspan>
+</text>
+<text x="10" y="3460"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;let&#160;.inr&#160;instructionA&#160;:=&#160;a</tspan>
+</text>
+<text x="10" y="3480"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;then&#160;have</tspan><tspan style="fill:#00cd00;">right</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">instructionA.depth&#160;&lt;&#160;(Instruction.isBetween&#160;name&#160;(Sum.inr&#160;instructionA)&#160;b).depth</tspan><tspan style="fill:#00cd00;">Coord</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">by</tspan>
+</text>
+<text x="10" y="3500"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cases&#160;b</tspan>
+</text>
+<text x="10" y="3520"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;case&#160;inr&#160;val&#160;=&gt;&#160;exact&#160;instruction_depth_is_between_a_dest_b_dest_from_gt_a_depth&#160;name&#160;instructionA&#160;val</tspan>
+</text>
+<text x="10" y="3540"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;case&#160;inl&#160;val</tspan><tspan style="fill:#00cd00;">⟨0,0⟩</tspan>
+</text>
+<text x="10" y="3560"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;--&#160;c</tspan>
+</text>
+<text x="10" y="3580"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;match&#160;c&#160;with</tspan>
+</text>
+<text x="10" y="3600"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;|&#160;.inl&#160;cName</tspan>&#160;=&gt;&#160;<tspan style="fill:#cd0000;">exact&#160;instruction_depth_is_between_a_dest_b_name_from_gt_a_depth&#160;name&#160;val&#160;instructionA</tspan>
+</text>
+<text x="10" y="3620"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;newA</tspan><tspan style="fill:#00cd00;">left</tspan>&#160;:=&#160;<tspan style="fill:#00cd00;">.var&#160;2&#160;cName&#160;::&#160;left</tspan>
+</text>
+<text x="10" y="3640"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</tspan>&#160;.inr&#160;<tspan style="fill:#cd0000;">(substitute&#160;varName&#160;varCoord&#160;instructionA)</tspan>
+</text>
+<text x="10" y="3660"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;let&#160;.inl&#160;nameA&#160;:=&#160;newA</tspan>
+</text>
+<text x="10" y="3680"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;then&#160;if&#160;nameA&#160;=&#160;varName</tspan>
+</text>
+<text x="10" y="3700"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;then&#160;newA</tspan><tspan style="fill:#00cd00;">cCoord&#160;=&gt;&#160;right</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">.inr&#160;(.isAt&#160;varName&#160;varCoord)</tspan><tspan style="fill:#00cd00;">right&#160;+&#160;(-cCoord&#160;*&#160;2)</tspan>
+</text>
+<text x="10" y="3720">&#160;&#160;&#160;&#160;&#160;&#160;&#160;--<tspan style="fill:#cd0000;">branch&#160;b</tspan>
+</text>
+<text x="10" y="3740"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;let&#160;.inr&#160;instructionB&#160;:=&#160;b</tspan>
+</text>
+<text x="10" y="3760"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;then&#160;have&#160;:&#160;instructionB.depth&#160;&lt;&#160;(Instruction.isBetween&#160;name</tspan>&#160;a
+</text>
+<text x="10" y="3780">&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan style="fill:#cd0000;">(Sum.inr&#160;instructionB)).depth&#160;:=&#160;by</tspan>
+</text>
+<text x="10" y="3800"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cases</tspan><tspan style="fill:#00cd00;">match</tspan>&#160;a&#160;<tspan style="fill:#cd0000;">case&#160;inr&#160;val&#160;=&gt;&#160;exact&#160;instruction_depth_is_between_a_dest_b_dest_from_gt_b_depth&#160;name&#160;val&#160;instructionB</tspan>
+</text>
+<text x="10" y="3820"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;case&#160;inl&#160;val</tspan><tspan style="fill:#00cd00;">with</tspan>
+</text>
+<text x="10" y="3840"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;|&#160;.inl&#160;aName</tspan>&#160;=&gt;&#160;<tspan style="fill:#cd0000;">exact&#160;instruction_depth_is_between_a_name_b_dest_from_gt_b_depth&#160;name&#160;val&#160;instructionB</tspan>
+</text>
+<text x="10" y="3860"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;newB</tspan><tspan style="fill:#00cd00;">left</tspan>&#160;:=&#160;<tspan style="fill:#00cd00;">.var&#160;(-1)&#160;aName&#160;::&#160;left</tspan>
+</text>
+<text x="10" y="3880"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</tspan>&#160;.inr&#160;<tspan style="fill:#cd0000;">(substitute&#160;varName&#160;varCoord&#160;instructionB)</tspan>
+</text>
+<text x="10" y="3900"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;let&#160;.inl&#160;nameB&#160;:=&#160;newB</tspan>
+</text>
+<text x="10" y="3920"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;then&#160;if&#160;nameB&#160;=&#160;varName</tspan>
+</text>
+<text x="10" y="3940"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;then&#160;newB</tspan><tspan style="fill:#00cd00;">aCoord&#160;=&gt;&#160;right</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">.inr&#160;(.isAt&#160;varName&#160;varCoord)</tspan><tspan style="fill:#00cd00;">right&#160;+&#160;aCoord</tspan>
+</text>
+<text x="10" y="3960">&#160;&#160;&#160;&#160;&#160;&#160;&#160;--&#160;<tspan style="fill:#cd0000;">merge</tspan><tspan style="fill:#00cd00;">b</tspan>
+</text>
+<text x="10" y="3980">&#160;&#160;&#160;&#160;&#160;&#160;&#160;match&#160;<tspan style="fill:#cd0000;">newA,&#160;newB</tspan><tspan style="fill:#00cd00;">b</tspan>&#160;with
+</text>
+<text x="10" y="4000">&#160;&#160;&#160;&#160;&#160;&#160;&#160;|&#160;<tspan style="fill:#cd0000;">.inr&#160;(.isAt&#160;_&#160;coordA),&#160;.inr&#160;(.isAt&#160;_&#160;coordB)</tspan><tspan style="fill:#00cd00;">.inl&#160;bName</tspan>&#160;=&gt;&#160;<tspan style="fill:#cd0000;">return&#160;.isAt&#160;name&#160;⟨(coordA.x&#160;+&#160;coordB.x)&#160;/&#160;2,(coordA.y&#160;+&#160;coordB.y)&#160;/&#160;2⟩</tspan><tspan style="fill:#00cd00;">left&#160;:=&#160;.var&#160;(-1)&#160;bName&#160;::&#160;left</tspan>
+</text>
+<text x="10" y="4020">&#160;&#160;&#160;&#160;&#160;&#160;&#160;|&#160;<tspan style="fill:#cd0000;">_,&#160;_</tspan><tspan style="fill:#00cd00;">.inr&#160;bCoord</tspan>&#160;=&gt;&#160;<tspan style="fill:#00cd00;">right&#160;:=&#160;right&#160;+&#160;bCoord</tspan>
+</text>
+<text x="10" y="4040">&#160;&#160;&#160;&#160;&#160;&#160;&#160;return&#160;<tspan style="fill:#cd0000;">.isBetween&#160;name&#160;newA&#160;newB</tspan>
+</text>
+<text x="10" y="4060"><tspan style="fill:#cd0000;">termination_by&#160;instruction.depth</tspan><tspan style="fill:#00cd00;">⟨left,&#160;right⟩</tspan>
+</text>
+<text x="10" y="4080">
+</text>
+<text x="10" y="4100"><tspan style="fill:#00cd00;">def&#160;extractNameArray&#160;(es&#160;:&#160;List&#160;Equal)&#160;:&#160;Array&#160;Name&#160;:=</tspan>
+</text>
+<text x="10" y="4120"><tspan style="fill:#00cd00;">&#160;&#160;let&#160;names&#160;:=&#160;Std.HashSet.ofList&#160;(es.flatMap&#160;(fun&#160;e&#160;=&gt;&#160;e.left.map&#160;(fun&#160;x&#160;=&gt;&#160;x.name)))</tspan>
+</text>
+<text x="10" y="4140"><tspan style="fill:#00cd00;">&#160;&#160;names.toArray</tspan>
+</text>
+<text x="10" y="4160">
+</text>
+<text x="10" y="4180">abbrev&#160;<tspan style="fill:#cd0000;">Values</tspan><tspan style="fill:#00cd00;">PivotTableRow&#160;(n&#160;:&#160;Nat)</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">(Std.HashMap&#160;Name&#160;Coord)</tspan><tspan style="fill:#00cd00;">(Vector&#160;Int&#160;n)&#160;×&#160;Coord</tspan>
+</text>
+<text x="10" y="4200">
+</text>
+<text x="10" y="4220">instance&#160;:&#160;<tspan style="fill:#cd0000;">ToString&#160;Values</tspan><tspan style="fill:#00cd00;">Add&#160;(PivotTableRow&#160;n)</tspan>&#160;where
+</text>
+<text x="10" y="4240">&#160;&#160;<tspan style="fill:#cd0000;">toString</tspan><tspan style="fill:#00cd00;">add</tspan>&#160;:=&#160;fun&#160;<tspan style="fill:#cd0000;">vals</tspan><tspan style="fill:#00cd00;">(a&#160;b&#160;:&#160;PivotTableRow&#160;n)</tspan>&#160;=&gt;
+</text>
+<text x="10" y="4260">&#160;&#160;&#160;&#160;<tspan style="fill:#cd0000;">String.intercalate&#160;&quot;\n&quot;&#160;(vals.toList.map&#160;fun&#160;⟨name,</tspan><tspan style="fill:#00cd00;">let&#160;row&#160;:=&#160;a.fst.zipWith&#160;(·&#160;+&#160;·)&#160;b.fst</tspan>
+</text>
+<text x="10" y="4280"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;coord&#160;:=&#160;a.snd&#160;+&#160;b.snd</tspan>
+</text>
+<text x="10" y="4300"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;⟨row,</tspan>&#160;coord⟩<tspan style="fill:#cd0000;">=&gt;&#160;s!&quot;{name}&#160;=&gt;&#160;{coord}&quot;)</tspan>
+</text>
+<text x="10" y="4320">
+</text>
+<text x="10" y="4340"><tspan style="fill:#00cd00;">instance&#160;:&#160;Sub&#160;(PivotTableRow&#160;n)&#160;where</tspan>
+</text>
+<text x="10" y="4360"><tspan style="fill:#00cd00;">&#160;&#160;sub&#160;:=&#160;fun&#160;(a&#160;b&#160;:&#160;PivotTableRow&#160;n)&#160;=&gt;</tspan>
+</text>
+<text x="10" y="4380"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;row&#160;:=&#160;a.fst.zipWith&#160;(·&#160;-&#160;·)&#160;b.fst</tspan>
+</text>
+<text x="10" y="4400"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;coord&#160;:=&#160;a.snd&#160;-&#160;b.snd</tspan>
+</text>
+<text x="10" y="4420"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;⟨row,&#160;coord⟩</tspan>
+</text>
+<text x="10" y="4440">
+</text>
+<text x="10" y="4460"><tspan style="fill:#00cd00;">instance&#160;:&#160;HMul&#160;(PivotTableRow&#160;n)&#160;Int&#160;(PivotTableRow&#160;n)&#160;where</tspan>
+</text>
+<text x="10" y="4480"><tspan style="fill:#00cd00;">&#160;&#160;hMul&#160;:=&#160;fun&#160;(a&#160;:&#160;PivotTableRow&#160;n)&#160;(i&#160;:&#160;Int)&#160;=&gt;</tspan>
+</text>
+<text x="10" y="4500"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;row&#160;:=&#160;a.fst.map&#160;(·&#160;*&#160;i)</tspan>
+</text>
+<text x="10" y="4520"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;coord&#160;:=&#160;a.snd&#160;*&#160;i</tspan>
+</text>
+<text x="10" y="4540"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;⟨row,&#160;coord⟩</tspan>
+</text>
+<text x="10" y="4560">
+</text>
+<text x="10" y="4580"><tspan style="fill:#00cd00;">def&#160;PivotTableRow.toString&#160;{n&#160;:&#160;Nat}&#160;(p&#160;:&#160;PivotTableRow&#160;n)&#160;:&#160;String&#160;:=</tspan>
+</text>
+<text x="10" y="4600"><tspan style="fill:#00cd00;">&#160;&#160;String.intercalate&#160;&quot;&#160;&quot;&#160;(p.fst.toList.map&#160;(fun&#160;i&#160;=&gt;&#160;s!&quot;{i}&quot;))&#160;++&#160;&quot;&#160;|&#160;&quot;&#160;++&#160;p.snd.toString</tspan>
+</text>
+<text x="10" y="4620">
+</text>
+<text x="10" y="4640"><tspan style="fill:#00cd00;">instance&#160;:&#160;ToString&#160;(PivotTableRow&#160;n)&#160;where</tspan>
+</text>
+<text x="10" y="4660"><tspan style="fill:#00cd00;">&#160;&#160;toString&#160;:=&#160;PivotTableRow.toString</tspan>
+</text>
+<text x="10" y="4680">
+</text>
+<text x="10" y="4700"><tspan style="fill:#00cd00;">abbrev&#160;PivotTable&#160;(n&#160;m&#160;:&#160;Nat)&#160;:=&#160;Vector&#160;(PivotTableRow&#160;n)&#160;m</tspan>
+</text>
+<text x="10" y="4720">
+</text>
+<text x="10" y="4740"><tspan style="fill:#00cd00;">def&#160;PivotTable.toString&#160;{n&#160;:&#160;Nat}&#160;(p&#160;:&#160;PivotTable&#160;n&#160;m)&#160;:&#160;String&#160;:=</tspan>
+</text>
+<text x="10" y="4760"><tspan style="fill:#00cd00;">&#160;&#160;String.intercalate&#160;&quot;\n&quot;&#160;(p.toList.map&#160;(fun&#160;i&#160;=&gt;&#160;s!&quot;{i}&quot;))</tspan>
+</text>
+<text x="10" y="4780">
+</text>
+<text x="10" y="4800"><tspan style="fill:#00cd00;">instance&#160;:&#160;ToString&#160;(PivotTable&#160;n&#160;m)&#160;where</tspan>
+</text>
+<text x="10" y="4820"><tspan style="fill:#00cd00;">&#160;&#160;toString&#160;:=&#160;PivotTable.toString</tspan>
+</text>
+<text x="10" y="4840">
+</text>
+<text x="10" y="4860"><tspan style="fill:#00cd00;">def&#160;equationsToPivotTable&#160;(names&#160;:&#160;Vector&#160;Name&#160;n)&#160;&#160;:&#160;(es&#160;:&#160;Vector&#160;Equal&#160;m)&#160;→&#160;PivotTable&#160;n&#160;m&#160;:=</tspan>
+</text>
+<text x="10" y="4880"><tspan style="fill:#00cd00;">&#160;&#160;fun&#160;es&#160;=&gt;</tspan>
+</text>
+<text x="10" y="4900"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;rows&#160;:&#160;Vector&#160;(PivotTableRow&#160;n)&#160;m&#160;:=&#160;es.map&#160;fun&#160;⟨left,&#160;right⟩&#160;=&gt;</tspan>
+</text>
+<text x="10" y="4920"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;let&#160;indices&#160;:=&#160;names.map&#160;fun&#160;name&#160;=&gt;</tspan>
+</text>
+<text x="10" y="4940"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;idx&#160;:=&#160;left.findSome?&#160;(fun&#160;(Operand.var&#160;i&#160;n)&#160;=&gt;&#160;(if&#160;n&#160;==&#160;name&#160;then&#160;some&#160;i&#160;else&#160;none))</tspan>
+</text>
+<text x="10" y="4960"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;let&#160;some&#160;i&#160;:=&#160;idx</tspan>
+</text>
+<text x="10" y="4980"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;then&#160;i</tspan>
+</text>
+<text x="10" y="5000"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;else&#160;0</tspan>
+</text>
+<text x="10" y="5020"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;Prod.mk&#160;indices&#160;right</tspan>
+</text>
+<text x="10" y="5040"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;rows</tspan>
+</text>
+<text x="10" y="5060">
+</text>
+<text x="10" y="5080"><tspan style="fill:#00cd00;">def&#160;leadingZeros&#160;(row&#160;:&#160;PivotTableRow&#160;n)&#160;:&#160;Nat&#160;:=</tspan>
+</text>
+<text x="10" y="5100"><tspan style="fill:#00cd00;">&#160;&#160;row.fst.toList.takeWhile&#160;(·&#160;=&#160;0)&#160;|&gt;.length</tspan>
+</text>
+<text x="10" y="5120">
+</text>
+<text x="10" y="5140"><tspan style="fill:#00cd00;">def&#160;Vector.sort&#160;(v&#160;:&#160;Vector&#160;α&#160;n)&#160;(le&#160;:&#160;α&#160;→&#160;α&#160;→&#160;Bool)&#160;:&#160;Vector&#160;α&#160;n&#160;:=</tspan>
+</text>
+<text x="10" y="5160"><tspan style="fill:#00cd00;">&#160;&#160;⟨v.toArray.mergeSort&#160;le,&#160;by&#160;simp&#160;[Array.size_mergeSort]⟩</tspan>
+</text>
+<text x="10" y="5180">
+</text>
+<text x="10" y="5200"><tspan style="fill:#00cd00;">def&#160;sortByLeadingZeroesDesc&#160;(t&#160;:&#160;PivotTable&#160;n&#160;m)&#160;:&#160;PivotTable&#160;n&#160;m&#160;:=</tspan>
+</text>
+<text x="10" y="5220"><tspan style="fill:#00cd00;">&#160;&#160;Vector.sort&#160;t&#160;fun&#160;(a&#160;b)&#160;=&gt;&#160;(leadingZeros&#160;a)&#160;&gt;&#160;(leadingZeros&#160;b)</tspan>
+</text>
+<text x="10" y="5240">
+</text>
+<text x="10" y="5260"><tspan style="fill:#00cd00;">def&#160;sortByLeadingZeroesAsc&#160;(t&#160;:&#160;PivotTable&#160;n&#160;m)&#160;:&#160;PivotTable&#160;n&#160;m&#160;:=</tspan>
+</text>
+<text x="10" y="5280"><tspan style="fill:#00cd00;">&#160;&#160;Vector.sort&#160;t&#160;fun&#160;(a&#160;b)&#160;=&gt;&#160;(leadingZeros&#160;a)&#160;&lt;&#160;(leadingZeros&#160;b)</tspan>
+</text>
+<text x="10" y="5300">
+</text>
+<text x="10" y="5320">def&#160;<tspan style="fill:#cd0000;">eval&#160;(instructions</tspan><tspan style="fill:#00cd00;">rowEchelon&#160;(t</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">Program)</tspan><tspan style="fill:#00cd00;">PivotTable&#160;n&#160;m)</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">Values&#160;×&#160;Program</tspan><tspan style="fill:#00cd00;">PivotTable&#160;n&#160;m</tspan>&#160;:=
+</text>
+<text x="10" y="5340">&#160;&#160;Id.run&#160;do
+</text>
+<text x="10" y="5360">&#160;&#160;&#160;&#160;let&#160;mut&#160;<tspan style="fill:#cd0000;">values</tspan><tspan style="fill:#00cd00;">table&#160;:=&#160;t</tspan>
+</text>
+<text x="10" y="5380"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;if&#160;h&#160;:&#160;m&#160;=&#160;0&#160;||&#160;n&#160;=&#160;0&#160;then&#160;return&#160;table&#160;else</tspan>
+</text>
+<text x="10" y="5400"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;mut&#160;h&#160;:&#160;Fin&#160;m&#160;:=&#160;⟨0,&#160;by&#160;grind⟩</tspan>
+</text>
+<text x="10" y="5420"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;mut&#160;k&#160;:&#160;Fin&#160;n&#160;:=&#160;⟨0,&#160;by&#160;grind⟩</tspan>
+</text>
+<text x="10" y="5440"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;while&#160;h&#160;&lt;&#160;m&#160;&amp;&amp;&#160;k&#160;&lt;&#160;n&#160;do</tspan>
+</text>
+<text x="10" y="5460"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;--&#160;argmax</tspan>
+</text>
+<text x="10" y="5480"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;let&#160;mut&#160;i_max</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">Values</tspan><tspan style="fill:#00cd00;">Option&#160;(Fin&#160;m)</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">∅</tspan><tspan style="fill:#00cd00;">none</tspan>
+</text>
+<text x="10" y="5500">&#160;&#160;&#160;&#160;&#160;&#160;let&#160;mut&#160;<tspan style="fill:#cd0000;">program</tspan><tspan style="fill:#00cd00;">v_max</tspan>&#160;:&#160;<tspan style="fill:#cd0000;">Program</tspan><tspan style="fill:#00cd00;">Int</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">[]</tspan><tspan style="fill:#00cd00;">0</tspan>
+</text>
+<text x="10" y="5520">&#160;&#160;&#160;&#160;&#160;&#160;for&#160;<tspan style="fill:#cd0000;">instruction</tspan><tspan style="fill:#00cd00;">i</tspan>&#160;in&#160;<tspan style="fill:#cd0000;">instructions</tspan><tspan style="fill:#00cd00;">h...*</tspan>&#160;do
+</text>
+<text x="10" y="5540">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan style="fill:#cd0000;">match&#160;instruction&#160;with</tspan>
+</text>
+<text x="10" y="5560"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;|&#160;.isAt&#160;name&#160;coord&#160;=&gt;&#160;values&#160;:=&#160;values.insert&#160;name&#160;coord</tspan>
+</text>
+<text x="10" y="5580"><tspan style="fill:#cd0000;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;|&#160;_&#160;=&gt;&#160;program</tspan><tspan style="fill:#00cd00;">let&#160;v_max'&#160;:=&#160;table[i].fst[k].natAbs</tspan>
+</text>
+<text x="10" y="5600"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;v_max'&#160;&gt;&#160;v_max&#160;then&#160;i_max&#160;:=&#160;i;&#160;v_max&#160;:=&#160;v_max'</tspan>
+</text>
+<text x="10" y="5620">
+</text>
+<text x="10" y="5640"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;--&#160;if&#160;pivot&#160;found,&#160;swap&#160;&amp;&#160;proceed</tspan>
+</text>
+<text x="10" y="5660"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;if&#160;let&#160;some&#160;i_max'&#160;:=&#160;i_max</tspan>
+</text>
+<text x="10" y="5680"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;then&#160;table&#160;:=&#160;table.swap&#160;h&#160;i_max'</tspan>
+</text>
+<text x="10" y="5700"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;--&#160;if&#160;no&#160;pivot&#160;row,&#160;skip&#160;to&#160;next</tspan>
+</text>
+<text x="10" y="5720"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;else&#160;if&#160;kh&#160;:&#160;k.toNat&#160;+&#160;1&#160;&lt;&#160;n&#160;then&#160;k&#160;:=&#160;⟨k.toNat&#160;+&#160;1,&#160;kh⟩;&#160;continue&#160;else&#160;break</tspan>
+</text>
+<text x="10" y="5740">
+</text>
+<text x="10" y="5760"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;let&#160;target</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">instruction&#160;::&#160;program</tspan><tspan style="fill:#00cd00;">table[h].fst[k]</tspan>
+</text>
+<text x="10" y="5780">
+</text>
+<text x="10" y="5800"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;--</tspan>&#160;for&#160;<tspan style="fill:#cd0000;">⟨name,&#160;coord⟩</tspan><tspan style="fill:#00cd00;">all&#160;rows&#160;below&#160;pivot</tspan>
+</text>
+<text x="10" y="5820"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;for&#160;i</tspan>&#160;in&#160;<tspan style="fill:#cd0000;">values</tspan><tspan style="fill:#00cd00;">h&lt;...*</tspan>&#160;do
+</text>
+<text x="10" y="5840">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan style="fill:#cd0000;">program&#160;:=&#160;program.map&#160;fun&#160;instruction&#160;=&gt;&#160;substitute&#160;name&#160;coord&#160;instruction</tspan><tspan style="fill:#00cd00;">let&#160;ref&#160;:=&#160;table[i].fst[k]</tspan>
+</text>
+<text x="10" y="5860"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;ref&#160;=&#160;0&#160;then&#160;continue</tspan>
+</text>
+<text x="10" y="5880"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;newRow&#160;:&#160;PivotTableRow&#160;n&#160;:=&#160;(table[i]&#160;*&#160;target)&#160;-&#160;(table[h]&#160;*&#160;ref)</tspan>
+</text>
+<text x="10" y="5900"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;table&#160;:=&#160;table.set&#160;i&#160;newRow</tspan>
+</text>
+<text x="10" y="5920">
+</text>
+<text x="10" y="5940"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;--&#160;increate&#160;pivot&#160;row&#160;and&#160;column</tspan>
+</text>
+<text x="10" y="5960"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;if&#160;kh&#160;:&#160;k.toNat&#160;+&#160;1&#160;&lt;&#160;n&#160;then&#160;k&#160;:=&#160;⟨k.toNat&#160;+&#160;1,&#160;kh⟩&#160;else&#160;break</tspan>
+</text>
+<text x="10" y="5980">&#160;&#160;&#160;&#160;&#160;&#160;if&#160;<tspan style="fill:#cd0000;">program.length</tspan><tspan style="fill:#00cd00;">hh&#160;:&#160;h.toNat&#160;+&#160;1</tspan>&#160;&lt;&#160;<tspan style="fill:#cd0000;">instructions.length</tspan><tspan style="fill:#00cd00;">m</tspan>&#160;then&#160;<tspan style="fill:#00cd00;">h&#160;:=&#160;⟨h.toNat&#160;+&#160;1,&#160;hh⟩&#160;else&#160;break</tspan>
+</text>
+<text x="10" y="6000"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;return&#160;table</tspan>
+</text>
+<text x="10" y="6020">
+</text>
+<text x="10" y="6040"><tspan style="fill:#00cd00;">def&#160;backSubstitution&#160;(t&#160;:&#160;PivotTable&#160;n&#160;m)&#160;:&#160;PivotTable&#160;n&#160;m&#160;:=</tspan>
+</text>
+<text x="10" y="6060"><tspan style="fill:#00cd00;">&#160;&#160;Id.run&#160;do</tspan>
+</text>
+<text x="10" y="6080">&#160;&#160;&#160;&#160;let&#160;<tspan style="fill:#cd0000;">⟨values',&#160;program'⟩</tspan><tspan style="fill:#00cd00;">mut&#160;table</tspan>&#160;:=&#160;<tspan style="fill:#cd0000;">eval&#160;program</tspan><tspan style="fill:#00cd00;">sortByLeadingZeroesDesc&#160;t</tspan>
+</text>
+<text x="10" y="6100"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;if&#160;h&#160;:&#160;m&#160;=&#160;0&#160;||&#160;n&#160;=&#160;0&#160;then</tspan>&#160;return&#160;<tspan style="fill:#cd0000;">⟨values&#160;∪&#160;values',&#160;program'⟩</tspan><tspan style="fill:#00cd00;">table&#160;else</tspan>
+</text>
+<text x="10" y="6120"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;let&#160;mut&#160;h&#160;:&#160;Fin&#160;m&#160;:=&#160;⟨0,&#160;by&#160;grind⟩</tspan>
+</text>
+<text x="10" y="6140"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;while&#160;h&#160;&lt;&#160;m&#160;do</tspan>
+</text>
+<text x="10" y="6160"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;--&#160;pivot&#160;column&#160;=&#160;first&#160;non-zero&#160;column</tspan>
+</text>
+<text x="10" y="6180"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;if&#160;_&#160;:&#160;table[h].fst.countP&#160;(·&#160;!=&#160;(0&#160;:&#160;Int))&#160;=&#160;1</tspan>
+</text>
+<text x="10" y="6200"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;then&#160;if&#160;let&#160;some&#160;j&#160;:=&#160;table[h].fst.findFinIdx?&#160;(·&#160;!=&#160;(0&#160;:&#160;Int))</tspan>
+</text>
+<text x="10" y="6220"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;then&#160;--&#160;for&#160;all&#160;rows&#160;below</tspan>
+</text>
+<text x="10" y="6240"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;target&#160;:=&#160;table[h].fst[j]</tspan>
+</text>
+<text x="10" y="6260"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;for&#160;i&#160;in&#160;h&lt;...*&#160;do</tspan>
+</text>
+<text x="10" y="6280"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;ref&#160;:=&#160;table[i].fst[j]</tspan>
+</text>
+<text x="10" y="6300"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;ref&#160;=&#160;0&#160;then&#160;continue</tspan>
+</text>
+<text x="10" y="6320"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;newRow&#160;:&#160;PivotTableRow&#160;n&#160;:=&#160;(table[i]&#160;*&#160;target)&#160;-&#160;(table[h]&#160;*&#160;ref)</tspan>
+</text>
+<text x="10" y="6340"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;table&#160;:=&#160;table.set&#160;i&#160;newRow</tspan>
+</text>
+<text x="10" y="6360">
+</text>
+<text x="10" y="6380"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;--&#160;increate&#160;pivot&#160;row</tspan>
+</text>
+<text x="10" y="6400"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;if&#160;hh&#160;:&#160;h.toNat&#160;+&#160;1&#160;&lt;&#160;m&#160;then&#160;h&#160;:=&#160;⟨h.toNat&#160;+&#160;1,&#160;hh⟩</tspan>&#160;else&#160;<tspan style="fill:#00cd00;">break</tspan>
+</text>
+<text x="10" y="6420">&#160;&#160;&#160;&#160;return&#160;<tspan style="fill:#cd0000;">⟨values,&#160;program⟩</tspan>
+</text>
+<text x="10" y="6440"><tspan style="fill:#cd0000;">termination_by&#160;instructions.length</tspan><tspan style="fill:#00cd00;">sortByLeadingZeroesAsc&#160;table</tspan>
+</text>
+<text x="10" y="6460">
+</text>
+<text x="10" y="6480">def&#160;solve&#160;(instructions&#160;:&#160;Program)&#160;:&#160;Option&#160;Coord&#160;:=
+</text>
+<text x="10" y="6500">&#160;&#160;<tspan style="fill:#cd0000;">let</tspan><tspan style="fill:#00cd00;">--let</tspan>&#160;⟨values,&#160;<tspan style="fill:#cd0000;">_⟩</tspan><tspan style="fill:#00cd00;">program⟩</tspan>&#160;:=&#160;eval&#160;<tspan style="fill:#00cd00;">∅&#160;instructions</tspan>
+</text>
+<text x="10" y="6520"><tspan style="fill:#00cd00;">do</tspan>
+</text>
+<text x="10" y="6540"><tspan style="fill:#00cd00;">&#160;&#160;let&#160;program&#160;:=</tspan>&#160;instructions
+</text>
+<text x="10" y="6560">&#160;&#160;<tspan style="fill:#cd0000;">values.get?&#160;&quot;SHOVEL&quot;</tspan><tspan style="fill:#00cd00;">--let&#160;program&#160;:=&#160;parseInstructions&#160;sample</tspan>
+</text>
+<text x="10" y="6580"><tspan style="fill:#00cd00;">&#160;&#160;let&#160;equalities&#160;:=&#160;program.map&#160;(fun&#160;i&#160;=&gt;&#160;Instruction.toEqual&#160;i)</tspan>
+</text>
+<text x="10" y="6600"><tspan style="fill:#00cd00;">&#160;&#160;let&#160;names&#160;:=&#160;(extractNameArray&#160;equalities).toVector</tspan>
+</text>
+<text x="10" y="6620"><tspan style="fill:#00cd00;">&#160;&#160;let&#160;table&#160;:=&#160;equationsToPivotTable&#160;names&#160;equalities.toArray.toVector</tspan>
+</text>
+<text x="10" y="6640"><tspan style="fill:#00cd00;">&#160;&#160;let&#160;p1&#160;:=&#160;rowEchelon&#160;table</tspan>
+</text>
+<text x="10" y="6660"><tspan style="fill:#00cd00;">&#160;&#160;let&#160;p2&#160;:=&#160;backSubstitution&#160;p1</tspan>
+</text>
+<text x="10" y="6680"><tspan style="fill:#00cd00;">&#160;&#160;if&#160;p2.size&#160;&gt;&#160;0</tspan>
+</text>
+<text x="10" y="6700"><tspan style="fill:#00cd00;">&#160;&#160;then&#160;let&#160;xidx&#160;←&#160;names.findFinIdx?&#160;(·&#160;=&#160;&quot;X&quot;)</tspan>
+</text>
+<text x="10" y="6720"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;xrow&#160;←&#160;p2.findFinIdx?&#160;(fun&#160;row&#160;=&gt;&#160;row.fst[xidx]&#160;!=&#160;0)</tspan>
+</text>
+<text x="10" y="6740"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;xfact&#160;:=&#160;p2[xrow].fst[xidx]</tspan>
+</text>
+<text x="10" y="6760"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;let&#160;coord&#160;:=&#160;p2[xrow].snd</tspan>
+</text>
+<text x="10" y="6780"><tspan style="fill:#00cd00;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;return&#160;⟨coord.x&#160;/&#160;xfact,&#160;coord.y&#160;/&#160;xfact⟩</tspan>
+</text>
+<text x="10" y="6800"><tspan style="fill:#00cd00;">&#160;&#160;else&#160;none</tspan>
+</text>
+<text x="10" y="6820">
+</text>
+<text x="10" y="6840">def&#160;main&#160;:&#160;IO&#160;Unit&#160;:=&#160;do
+</text>
+<text x="10" y="6860">&#160;&#160;let&#160;input&#160;&lt;-&#160;IO.FS.readFile&#160;&quot;../inputs/day7.txt&quot;
+</text>
+<text x="10" y="6880">&#160;&#160;let&#160;instructions&#160;:=&#160;parseInstructions&#160;input
+</text>
+<text x="10" y="6900">&#160;&#160;if&#160;let&#160;some&#160;solution&#160;:=&#160;solve&#160;instructions
+</text>
+<text x="10" y="6920">&#160;&#160;then&#160;println!&#160;s!&quot;Day&#160;07&#160;-&#160;Part&#160;<tspan style="fill:#cd0000;">1:</tspan><tspan style="fill:#00cd00;">2:</tspan>&#160;{solution.x},{solution.y}&quot;
+</text>
+<text x="10" y="6940">&#160;&#160;else&#160;println!&#160;&quot;Failed&#160;to&#160;find&#160;<tspan style="fill:#cd0000;">a&#160;SHOVEL&quot;</tspan><tspan style="fill:#00cd00;">X&quot;</tspan>
+</text>
+</g>
+</svg>
+<!-- SVG generated by ansifilter 2.22, http://andre-simon.de/ -->

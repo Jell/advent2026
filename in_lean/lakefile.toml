@@ -36,6 +36,12 @@ name = "day_06_part_1"
 [[lean_exe]]
 name = "day_06_part_2"
 
+[[lean_exe]]
+name = "day_07_part_1"
+
+[[lean_exe]]
+name = "day_07_part_2"
+
 [[require]]
 name = "batteries"
 scope = "leanprover-community"
