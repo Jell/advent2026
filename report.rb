@@ -10,6 +10,7 @@ solutions = {
   "Day 05" => { part1: "21013", part2: "39895704" },
   "Day 06" => { part1: "215", part2: "37,52" },
   "Day 07" => { part1: "13317,17582", part2: "12080,15922" },
+  "Day 08" => { part1: "wwqbhmqjcgmbhjcg", part2: "xxx" },
 }
 
 results = {}
