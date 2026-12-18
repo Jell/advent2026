@@ -56,7 +56,7 @@ def Seed.extend (seed : Seed) : Seed :=
 
   ⟨offset + 1, m + offset - 1, Vector.cast (by omega) newArray, by omega⟩
 
-theorem Seed.extend_size_gt : ∀ (s : Seed), s.extend.size > s.size := by
+theorem Seed.extend_size_eq_offset_plus_one : ∀ (s : Seed), s.extend.size = s.size + s.offset + 1 := by
   intro s
   fun_cases Seed.extend
   case case1 => repeat rw [size_eq_key_size]
@@ -68,8 +68,9 @@ def sampleConfig := parseConfig sample
 def Seed.extendToLength (seed : Seed) (n : Nat) : {s : Seed // s.size >= n} :=
   if h : seed.size >= n
   then ⟨seed, h⟩
-  else have : seed.extend.size > seed.size := extend_size_gt seed
-       have : n - seed.extend.size < n - seed.size := by omega
+  else have h1 : seed.extend.size = seed.size + seed.offset + 1 := extend_size_eq_offset_plus_one seed
+       have h2 : seed.extend.size > seed.size := by rw [h1]; omega
+       have h3 : n - seed.extend.size < n - seed.size := by omega
        extendToLength seed.extend n
 termination_by n - seed.size
 
