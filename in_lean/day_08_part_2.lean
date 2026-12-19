@@ -70,16 +70,16 @@ theorem Seed.extend_size_eq_offset_plus_one : ∀ (s : Seed), s.extend.size = s.
                 omega
 
 
-def step (chars : (Array Char)) (h : chars.size > 1): (n : Nat) → Seed
-| 0 => ⟨0, chars.size, ⟨chars, by rfl⟩, ⟨by omega, by omega⟩⟩
-| n + 1 => Seed.extend (step chars h n)
+def step (s : Seed) (h : s.offset = 0): (n : Nat) → Seed
+| 0 => s
+| n + 1 => Seed.extend (step s h n)
 
 theorem step_n_offset_eq_n :
-  ∀ (chars : (Array Char)) (h : chars.size > 1) (n : Nat),
-    (step chars h n).offset = n := by
-   intro chars h n
+  ∀ (s : Seed) (h : s.offset = 0) (n : Nat),
+    (step s h n).offset = n := by
+   intro s h n
    fun_induction step
-   case case1 => simp
+   case case1 => rw [h]
    case case2 n' ih => rw [Seed.extend_offset_eq_offset_plus_one]
                        rw [ih]
 
@@ -94,13 +94,13 @@ theorem triangle_n_succ_eq_triangle_n_plus_n_succ : ∀ (n : Nat), triangle (n +
                     grind
 
 theorem step_size_n_eq_base_plus_triangle_n :
-  ∀ (chars : (Array Char)) (h : chars.size > 1) (n : Nat),
-    (step chars h n).size = chars.size + triangle n := by
-    intro chars h n
+  ∀ (s : Seed) (h : s.offset = 0) (n : Nat),
+    (step s h n).size = s.base + triangle n := by
+    intro s h n
     fun_induction step
     case case1 => fun_cases triangle
                   rw [Seed.size_eq_key_size]
-                  simp
+                  rw [h]
     case case2 n' ih => rw [triangle_n_succ_eq_triangle_n_plus_n_succ]
                         rw [Seed.extend_size_eq_offset_plus_one]
                         rw [step_n_offset_eq_n]
