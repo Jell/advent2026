@@ -30,7 +30,7 @@ deriving Repr
 
 def parseConfig (s : String) : Config:=
   Id.run do
-    let mut seed : {s : Seed // s.offset = 0} := ⟨⟨0, 2, ⟨#['x', 'x'], by rfl⟩, by simp⟩, by decide⟩
+    let mut seed : {s : Seed // s.offset = 0} := ⟨⟨0, 2, ⟨#['x', 'x'], by rfl⟩, by simp⟩, by decide⟩ -- default seed
     let mut start := 0
     let mut length := 0
     for line in s.lines.toList do
@@ -109,18 +109,135 @@ theorem step_size_n_eq_base_plus_triangle_n :
 
 def sampleConfig := parseConfig sample
 
-def Seed.extendToLength (seed : Seed) (n : Nat) : {s : Seed // s.size >= n} :=
-  if h : seed.size >= n
-  then ⟨seed, h⟩
-  else have h1 : seed.extend.size = seed.size + seed.offset + 1 := extend_size_eq_offset_plus_one seed
-       have h2 : seed.extend.size > seed.size := by rw [h1]; omega
-       have h3 : n - seed.extend.size < n - seed.size := by omega
-       extendToLength seed.extend n
-termination_by n - seed.size
+def smallestStepCalc (n base : Nat) : Nat :=
+  if n = base then 0
+  else if n <= base then 0
+  else let square := (8 * (n - base)) + 1
+       let squareRoot :=  Nat.sqrt square
+       if squareRoot ^ 2 = square
+       then (squareRoot - 1) / 2
+       else (squareRoot - 1) / 2 + 1
+
+--- START: AI Generated ---
+/-- If `8d + 1` is the square of `r`, then `d` is the triangular number `T((r - 1) / 2)`. -/
+theorem tri_of_sq (d r : Nat) (h : r ^ 2 = 8 * d + 1) :
+    (r - 1) / 2 * ((r - 1) / 2 + 1) / 2 = d := by
+  generalize hk : (r - 1) / 2 = k
+  cases Nat.mod_two_eq_zero_or_one r with
+  | inl even => -- impossible, since r² would be a multiple of 4
+    exfalso
+    generalize hm : r / 2 = m
+    have hr : r = 2 * m := by omega
+    have e : r ^ 2 = 4 * (m * m) := by rw [hr]; grind
+    omega
+  | inr odd =>
+    have hr : r = 2 * k + 1 := by omega
+    have e : r ^ 2 = 4 * (k * (k + 1)) + 1 := by rw [hr]; grind
+    omega
+
+/-- `d` is at most the next triangular number, `T((r - 1) / 2 + 1)`. -/
+theorem tri_of_lt (d r : Nat) (h : 8 * d + 1 < (r + 1) * (r + 1)) :
+    d ≤ ((r - 1) / 2 + 1) * ((r - 1) / 2 + 2) / 2 := by
+  generalize hk : (r - 1) / 2 = k
+  have hr : r + 1 ≤ 2 * k + 3 := by omega
+  have hm := Nat.mul_le_mul hr hr
+  have e : (2 * k + 3) * (2 * k + 3) = 4 * ((k + 1) * (k + 2)) + 1 := by grind
+  omega
+
+/-- Triangular numbers don't decrease. -/
+theorem tri_pred_le (k : Nat) :
+    (k - 1) * (k - 1 + 1) / 2 ≤ k * (k + 1) / 2 := by
+  have h : (k - 1) * (k - 1 + 1) ≤ k * (k + 1) :=
+    Nat.mul_le_mul (by omega) (by omega)
+  omega
+
+/-- `d` is at least the triangular number `T((r - 1) / 2)`. -/
+theorem tri_le_of_sq_le (d r : Nat) (h : r * r ≤ 8 * d + 1) :
+    (r - 1) / 2 * ((r - 1) / 2 + 1) / 2 ≤ d := by
+  generalize hk : (r - 1) / 2 = k
+  cases Nat.eq_zero_or_pos k with
+  | inl zero => simp [zero]
+  | inr pos =>
+    have hr : 2 * k + 1 ≤ r := by omega
+    have hm := Nat.mul_le_mul hr hr
+    have e : (2 * k + 1) * (2 * k + 1) = 4 * (k * (k + 1)) + 1 := by grind
+    omega
+--- END: AI Generated ---
+
+def Seed.smallestStep (seed : Seed) (h : seed.offset = 0) (n : Nat) : { t : Nat // (step seed h t).size >= n ∧ ((t = 0) ∨ ¬(step seed h (t - 1)).size > n)} := by
+  constructor
+  case val => exact smallestStepCalc n seed.base
+  case property => constructor
+                   case left => fun_cases smallestStepCalc
+                                case case1 h1 =>
+                                  rw [step_size_n_eq_base_plus_triangle_n]
+                                  rw [triangle]
+                                  rw [h1]
+                                  simp
+                                case case2 _ h2 =>
+                                  rw [step_size_n_eq_base_plus_triangle_n]
+                                  rw [triangle]
+                                  exact h2
+                                case case3 h1 h2 h3 root h6 =>
+                                  intros
+                                  rw [step_size_n_eq_base_plus_triangle_n]
+                                  rw [triangle]
+                                  simp +arith
+                                  --- START: AI Generated ---
+                                  have key := tri_of_sq (n - seed.base) root h6
+                                  rw [key]
+                                  omega
+                                  --- END: AI Generated ---
+                                case case4 h1 h2 h3 root h6 =>
+                                  intros
+                                  rw [step_size_n_eq_base_plus_triangle_n]
+                                  rw [triangle]
+                                  simp +arith
+                                  --- START: AI Generated ---
+                                  have hs : h3 < (root + 1) * (root + 1) := Nat.lt_succ_sqrt h3
+                                  have key := tri_of_lt (n - seed.base) root hs
+                                  omega
+                                  --- END: AI Generated ---
+                   case right => fun_cases smallestStepCalc
+                                 case case1 h1 =>
+                                   rw [step_size_n_eq_base_plus_triangle_n]
+                                   rw [triangle]
+                                   rw [h1]
+                                   simp
+                                 case case2 _ h2 =>
+                                   rw [step_size_n_eq_base_plus_triangle_n]
+                                   rw [triangle]
+                                   simp
+                                 case case3 h1 h2 h3 root h6 =>
+                                   intros
+                                   rw [step_size_n_eq_base_plus_triangle_n]
+                                   rw [triangle]
+                                   simp +arith
+                                   --- START: AI Generated ---
+                                   have key := tri_of_sq (n - seed.base) root h6
+                                   have hle := tri_pred_le ((root - 1) / 2)
+                                   rw [key] at hle
+                                   omega
+                                   --- END: AI Generated ---
+                                 case case4 h1 h2 h3 root h6 =>
+                                   intros
+                                   rw [step_size_n_eq_base_plus_triangle_n]
+                                   rw [triangle]
+                                   simp +arith
+                                   --- START: AI Generated ---
+                                   have hs : h3 < (root + 1) * (root + 1) := Nat.lt_succ_sqrt h3
+                                   have key := tri_of_lt (n - seed.base) root hs
+                                   have hlo : root * root ≤ h3 := Nat.sqrt_le h3
+                                   have hle := tri_le_of_sq_le (n - seed.base) root hlo
+                                   omega
+                                   --- END: AI Generated ---
+
+def Seed.extendToLength (seed : Seed) (h : seed.offset = 0) (n : Nat) : Seed :=
+  step seed h (smallestStep seed h n)
 
 def Config.password (c : Config): String :=
   Id.run do
-    let ⟨seed, _⟩ := c.seed.extendToLength (c.start + c.length + 1)
+    let seed := c.seed.extendToLength c.seedWithZeroOffset (c.start + c.length + 1)
     let passwordChars := seed.key.extract (c.start - 1) (c.start - 1 + c.length)
     return .ofList passwordChars.toList
 
